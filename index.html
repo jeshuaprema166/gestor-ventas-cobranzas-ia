@@ -451,13 +451,13 @@ label input,label select{margin-top:5px}
       <h3>1. Configuración Multimoneda y Selector de Visualización (👁️ Ver en / 💱 Tasas)</h3>
       <ul>
         <li><strong>💱 Tasas:</strong> Antes de operar, define a cuánto equivale <strong>1 Dólar (USD)</strong> en Bolívares (Bs.) y Pesos Colombianos (COP). La app protege tu capital calculando todas las deudas internamente en Dólares base.</li>
-        <li><strong>👁️ Ver en ($ USD / COP / Bs.):</strong> En la barra superior cuentas con el <strong>Selector de Moneda Principal</strong>. Al elegir cualquiera de las tres monedas, todos los indicadores superiores, tarjetas de clientes, saldos, reportes PDF y recibos mostrarán esa moneda como <strong>cifra principal en grande</strong>, acompañada justo a su lado de las <strong>equivalencias en las otras dos monedas</strong> en letra más pequeña según la tasa establecida.</li>
+        <li><strong>👁️ Ver en ($ USD / COP / Bs.):</strong> En la barra superior cuentas con el <strong>Selector de Moneda Principal</strong>. Al elegir cualquiera de las tres monedas, todos los indicadores superiores, tarjetas de clientes, saldos, reportes PDF y recibos mostrarán esa moneda como <strong>cifra principal en grande</strong>, acompañada justo a su lado de las <strong>equivalencias en las otras dos monedas</strong> en letra más pequeña según la tasa establecida (mostrando los montos en Bs. y COP en números enteros para una lectura limpia).</li>
       </ul>
       
       <h3>2. Registrar una Venta (+ Nueva Venta)</h3>
       <ul>
         <li>Ingresa el nombre del cliente y el artículo.</li>
-        <li>Coloca el <strong>Monto Total</strong> y el <strong>Pago Inicial</strong>. Puedes seleccionar si el cliente pactó o pagó en USD, Bs. o COP; la app mostrará el equivalente en dólares debajo.</li>
+        <li>Coloca el <strong>Monto Total</strong> y el <strong>Pago Inicial</strong>. Puedes seleccionar si el cliente pactó o pagó en USD, Bs. o COP; la app mostrará el equivalente debajo.</li>
         <li>Define el número de cuotas y su periodicidad (semanal, quincenal, mensual o personalizada).</li>
         <li>Verifica que el indicador muestre <strong>✅ montos ajustados</strong> antes de guardar.</li>
       </ul>
@@ -504,8 +504,9 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 
 const fmtMoney = (n, cur = 'USD') => {
   const sym = cur === 'USD' ? '$' : cur === 'VES' ? 'Bs. ' : 'COP ';
-  const dec = cur === 'COP' ? 0 : 2;
-  const val = cur === 'COP' ? Math.round(Number(n) || 0) : (round2(n) || 0);
+  const esEntero = (cur === 'COP' || cur === 'VES');
+  const dec = esEntero ? 0 : 2;
+  const val = esEntero ? Math.round(Number(n) || 0) : (round2(n) || 0);
   return sym + val.toLocaleString('es-VE', {minimumFractionDigits: dec, maximumFractionDigits: dec});
 };
 
@@ -551,7 +552,7 @@ function getTasa(moneda){
 function convertirDesdeUSD(montoUSD, monedaDestino){
   const m = Number(montoUSD) || 0;
   if(monedaDestino === 'USD') return round2(m);
-  return round2(m * getTasa(monedaDestino));
+  return Math.round(m * getTasa(monedaDestino));
 }
 
 /* ================= RENDERIZADOR MULTIMONEDA ================= */
