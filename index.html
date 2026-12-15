@@ -23,9 +23,9 @@ body{
   background:radial-gradient(1100px 560px at 12% -10%,rgba(34,211,238,.10),transparent 60%),radial-gradient(900px 500px at 95% 0%,rgba(52,211,153,.08),transparent 55%),var(--bg);
   color:var(--text);min-height:100vh;display:flex;flex-direction:column;
 }
-.app{max-width:1240px;margin:0 auto;padding:22px 18px 20px;width:100%;flex:1}
+.app{max-width:1280px;margin:0 auto;padding:22px 18px 20px;width:100%;flex:1}
 
-/* ---------- HEADER (Título y subtítulo más grandes) ---------- */
+/* ---------- HEADER ---------- */
 .topbar{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
 .brand{display:flex;gap:12px;align-items:center}
 .logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(52,211,153,.18));border:1px solid var(--border);box-shadow:0 6px 18px rgba(34,211,238,.15)}
@@ -33,6 +33,20 @@ body{
 .sub{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
 .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .sello{font-size:11px;color:var(--muted);margin-right:4px}
+
+/* ---------- SELECTOR DE MONEDA GLOBAL ---------- */
+.currency-switcher{
+  display:flex;align-items:center;gap:6px;
+  background:var(--panel2);border:1px solid rgba(34,211,238,.45);
+  border-radius:10px;padding:4px 10px;box-shadow:0 4px 14px rgba(34,211,238,.12);
+}
+.currency-switcher label{font-size:11px;color:var(--accent);font-weight:700;margin:0;white-space:nowrap}
+.currency-switcher select{
+  width:auto;padding:4px 8px;border:none;background:transparent;
+  color:var(--text);font-weight:700;font-size:13px;cursor:pointer;margin:0;
+}
+.currency-switcher select:focus{box-shadow:none}
+.currency-switcher select option{background:var(--panel);color:var(--text)}
 
 /* ---------- BOTONES / INPUTS ---------- */
 button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:9px 14px;transition:.18s;font-size:13.5px}
@@ -48,14 +62,23 @@ label{display:block;font-size:12px;color:var(--muted);font-weight:600}
 label input,label select{margin-top:5px}
 .currency-hint{font-size:10.5px;color:var(--accent);margin-top:4px;display:block;font-weight:normal}
 
+/* ---------- MULTIMONEDA DISPLAY ---------- */
+.mm-wrap{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mm-wrap.right{justify-content:flex-end}
+.mm-main{font-weight:800;letter-spacing:-.3px}
+.mm-equivs{display:inline-flex;flex-direction:column;gap:1px;font-size:10.5px;font-weight:500;color:var(--muted);line-height:1.2;text-align:left}
+.mm-equivs.inline{flex-direction:row;gap:6px;flex-wrap:wrap}
+.mm-equivs span{white-space:nowrap}
+
 /* ---------- KPIs ---------- */
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:13px;margin-bottom:20px}
-.kpi{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:var(--r);padding:15px 16px;box-shadow:var(--shadow)}
-.kpi small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:7px}
-.kpi b{font-size:21px;letter-spacing:-.5px;display:block}
-.kpi b.ok{color:var(--ok)} .kpi b.bad{color:var(--danger)}
-.kpi span{font-size:11.5px;color:var(--muted)}
-.kpi-dona{display:flex;gap:14px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin-bottom:20px}
+.kpi{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:var(--r);padding:15px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between}
+.kpi small.kpi-lbl{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:7px;font-weight:700}
+.kpi .mm-main{font-size:20px}
+.kpi .mm-main.ok{color:var(--ok)}
+.kpi .mm-main.bad{color:var(--danger)}
+.kpi span.kpi-sub{font-size:11.5px;color:var(--muted);margin-top:7px;display:block}
+.kpi-dona{flex-direction:row;gap:14px;align-items:center}
 .dona{width:92px;height:92px;border-radius:50%;flex:0 0 auto;position:relative;display:grid;place-items:center;background:conic-gradient(var(--ok) 0 calc(var(--p1)*1%),var(--danger) calc(var(--p1)*1%) calc((var(--p1) + var(--p2))*1%),var(--accent) calc((var(--p1) + var(--p2))*1%) 100%);box-shadow:0 0 20px rgba(34,211,238,.18)}
 .dona::after{content:'';position:absolute;inset:13px;border-radius:50%;background:var(--panel)}
 .dona-c{position:relative;z-index:2;text-align:center;line-height:1.1}
@@ -73,7 +96,7 @@ label input,label select{margin-top:5px}
 .toolbar input{max-width:340px}
 
 /* ---------- CARDS VENTAS ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(315px,1fr));gap:15px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(335px,1fr));gap:15px}
 .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);transition:.2s;position:relative;overflow:hidden}
 .card:hover{transform:translateY(-2px);border-color:rgba(34,211,238,.35)}
 .card.mora{border-color:rgba(248,113,113,.45)}
@@ -86,29 +109,31 @@ label input,label select{margin-top:5px}
 .b-pagada{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
 .b-pendiente{background:rgba(34,211,238,.13);color:var(--accent);border:1px solid rgba(34,211,238,.3)}
 .b-parcial{background:rgba(251,191,36,.14);color:var(--warn);border:1px solid rgba(251,191,36,.32)}
-.grid4{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
-.grid4 div small{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
-.grid4 div b{font-size:14px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid4 div small.g-lbl{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.grid4 div .mm-main{font-size:13.5px}
+.grid4 div .mm-equivs{font-size:9.8px}
 .barra{height:6px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-bottom:13px}
 .barra span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#34d399);transition:width .4s}
 .card-foot{display:flex;gap:8px}
 .card-foot button{flex:1;padding:8px;font-size:12.5px}
 
 /* ---------- TABLAS ---------- */
+.tbl-wrap{overflow-x:auto}
 .tbl{width:100%;border-collapse:collapse;font-size:13px}
 .tbl th{text-align:left;padding:11px 12px;font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:700}
-.tbl td{padding:12px;border-bottom:1px solid var(--border)}
+.tbl td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
 .tbl tbody tr{cursor:pointer;transition:.15s}
 .tbl tbody tr:hover{background:var(--panel2)}
 .tbl .num{text-align:right;font-variant-numeric:tabular-nums}
 .panel-box{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:var(--r);padding:6px 6px 0;box-shadow:var(--shadow);overflow:hidden}
-.total-final{display:flex;justify-content:space-between;align-items:center;padding:16px;margin-top:2px;background:rgba(248,113,113,.10);border-top:1px solid rgba(248,113,113,.3);font-weight:800}
-.total-final b{font-size:20px;color:var(--danger)}
+.total-final{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:16px;margin-top:2px;background:rgba(248,113,113,.10);border-top:1px solid rgba(248,113,113,.3);font-weight:800}
+.total-final .mm-main{font-size:19px}
 
 /* ---------- COBRANZA ---------- */
 .cob-bar{height:9px;border-radius:99px;background:var(--bg2);overflow:hidden;min-width:90px}
 .cob-bar span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#22d3ee)}
-.acum{color:var(--ok);font-weight:700}
+.acum .mm-main{color:var(--ok)}
 .empty{text-align:center;padding:50px 20px;color:var(--muted);font-size:13.5px}
 .empty-mini{padding:16px;color:var(--muted);font-size:12.5px;text-align:center}
 .filtros-cob{display:flex;gap:10px;align-items:flex-end;margin-bottom:15px;flex-wrap:wrap;background:var(--panel);padding:14px;border-radius:12px;border:1px solid var(--border)}
@@ -118,7 +143,7 @@ label input,label select{margin-top:5px}
 .modal{position:fixed;inset:0;background:rgba(3,7,15,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px;z-index:60}
 .modal.open{display:grid}
 .modal-box{background:var(--panel);border:1px solid var(--border);border-radius:18px;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .2s ease}
-.modal-box.wide{max-width:720px}
+.modal-box.wide{max-width:760px}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid var(--border)}
 .modal-head h2{margin:0;font-size:16px}
@@ -140,9 +165,8 @@ label input,label select{margin-top:5px}
 .indicador.bad{color:var(--danger)}
 .detalle-mini{font-size:11px;color:var(--muted);margin-top:4px}
 .info-box{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:16px;font-size:13px}
-.info-box b{font-size:17px}
 .movs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
-.movs li{display:flex;justify-content:space-between;font-size:12.5px;padding:9px 12px;background:var(--panel2);border-radius:9px;border:1px solid var(--border)}
+.movs li{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:9px 12px;background:var(--panel2);border-radius:9px;border:1px solid var(--border)}
 .movs .tipo{color:var(--muted);font-size:11px}
 .sec-title{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);font-weight:700;margin:18px 0 9px}
 
@@ -151,6 +175,7 @@ label input,label select{margin-top:5px}
 .manual p, .manual li{font-size:13px;line-height:1.6;color:var(--text);margin-bottom:8px}
 .manual ul{padding-left:20px;margin-top:0}
 .manual strong{color:var(--warn)}
+.manual-box{background:var(--panel2);border-left:3px solid var(--accent);padding:12px 14px;border-radius:8px;margin:10px 0;font-size:12.5px}
 
 /* ---------- TOAST ---------- */
 #toasts{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:9px;z-index:99}
@@ -185,6 +210,17 @@ label input,label select{margin-top:5px}
     </div>
     <div class="actions">
       <span class="sello" id="sello"></span>
+      
+      <!-- SELECTOR DE MONEDA DE PRESENTACIÓN PRINCIPAL -->
+      <div class="currency-switcher" title="Cambiar moneda principal de visualización">
+        <label for="selMonedaVista">👁️ Ver en:</label>
+        <select id="selMonedaVista">
+          <option value="USD">🇺🇸 $ USD</option>
+          <option value="COP">🇨🇴 COP</option>
+          <option value="VES">🇻🇪 Bs.</option>
+        </select>
+      </div>
+
       <button id="btnManual" title="Manual de Usuario">📖 Manual</button>
       <button id="btnRespaldo" title="Respaldo en la Nube / Archivo">☁️ Respaldo</button>
       <button id="btnPDF" title="Generar Reporte PDF">📄 PDF</button>
@@ -288,7 +324,7 @@ label input,label select{margin-top:5px}
         <label id="wrapCustom" hidden>Días entre cuotas<input id="fPeriodoCustom" type="number" min="1" value="30"></label>
       </div>
       <div class="cuotas-head">
-        <h3>Cuotas (Calculadas en USD)</h3>
+        <h3>Cuotas (Base contable en USD)</h3>
         <button id="btnGenerar" class="ghost">⚙️ Generar / Regenerar</button>
       </div>
       <div id="listaCuotasDraft" class="cuotas-list"></div>
@@ -365,11 +401,11 @@ label input,label select{margin-top:5px}
     <div class="modal-body">
       <p style="font-size:12.5px; color:var(--muted); margin-top:0; margin-bottom:15px;">
         Define cuántos Bolívares (VES) y Pesos (COP) equivalen a <b>1 Dólar (USD)</b>. 
-        La app usará estas tasas para convertir los pagos a dólares.
+        La app usará estas tasas para convertir los pagos y actualizar todas las equivalencias visuales en tiempo real.
       </p>
       <div class="form-grid">
-        <label>Tasa VES (Bolívares)<input id="tasaVES" type="number" step="0.01" min="0.01"></label>
-        <label>Tasa COP (Pesos)<input id="tasaCOP" type="number" step="0.01" min="0.01"></label>
+        <label>Tasa VES (Bolívares por 1 $)<input id="tasaVES" type="number" step="0.01" min="0.01"></label>
+        <label>Tasa COP (Pesos por 1 $)<input id="tasaCOP" type="number" step="0.01" min="0.01"></label>
       </div>
     </div>
     <div class="modal-foot">
@@ -388,14 +424,14 @@ label input,label select{margin-top:5px}
     </div>
     <div class="modal-body">
       <p style="font-size:12.5px; color:var(--muted); margin-top:0; margin-bottom:15px;">
-        Descarga un archivo seguro con toda tu base de datos (clientes, ventas y pagos) para guardarlo en Google Drive, OneDrive o WhatsApp. Si cambias de dispositivo, puedes restaurar la información subiendo ese mismo archivo.
+        Descarga un archivo seguro con toda tu base de datos (clientes, ventas, tasas y pagos) para guardarlo en Google Drive, OneDrive o WhatsApp. Si cambias de dispositivo o borras el navegador, puedes restaurar toda la información subiendo ese mismo archivo.
       </p>
       <div style="display:flex; flex-direction:column; gap:15px;">
         <button class="primary" id="btnDescargarBackup" style="padding:12px;">⬇️ Descargar Copia de Seguridad (JSON)</button>
         <div style="border:2px dashed var(--border); border-radius:12px; padding:20px; text-align:center; position:relative;">
           <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">Sube tu archivo JSON para restaurar todo</p>
           <input type="file" id="fileRestore" accept=".json" style="display:none;">
-          <button class="ghost" id="btnRestaurarLabel">📂 Seleccionar Archivo</button>
+          <button class="ghost" id="btnRestaurarLabel">📂 Seleccionar Archivo JSON</button>
         </div>
       </div>
     </div>
@@ -410,33 +446,43 @@ label input,label select{margin-top:5px}
       <button class="x" data-close="modalManual">✕</button>
     </div>
     <div class="modal-body manual">
-      <p>Bienvenido al <strong>Gestor de Ventas y Cobranzas con IA</strong>. Esta aplicación está diseñada para administrar créditos, cuotas y cobranzas en entornos de alta volatilidad cambiaria (especialmente para Venezuela: USD, VES y COP).</p>
+      <p>Bienvenido al <strong>Gestor de Ventas y Cobranzas con IA</strong>. Esta aplicación está diseñada para administrar créditos, cuotas y cobranzas en entornos multimoneda (USD, COP y Bs.).</p>
       
-      <h3>1. Configuración Multimoneda (💱 Tasas)</h3>
-      <p>Antes de registrar ventas, ve a <strong>💱 Tasas</strong> y define a cuánto equivale 1 Dólar en Bolívares (VES) y Pesos (COP). La app protegerá tu capital calculando todas las deudas y saldos internamente en <strong>Dólares (USD)</strong>.</p>
+      <h3>1. Configuración Multimoneda y Selector de Visualización (👁️ Ver en / 💱 Tasas)</h3>
+      <ul>
+        <li><strong>💱 Tasas:</strong> Antes de operar, define a cuánto equivale <strong>1 Dólar (USD)</strong> en Bolívares (Bs.) y Pesos Colombianos (COP). La app protege tu capital calculando todas las deudas internamente en Dólares base.</li>
+        <li><strong>👁️ Ver en ($ USD / COP / Bs.):</strong> En la barra superior cuentas con el <strong>Selector de Moneda Principal</strong>. Al elegir cualquiera de las tres monedas, todos los indicadores superiores, tarjetas de clientes, saldos, reportes PDF y recibos mostrarán esa moneda como <strong>cifra principal en grande</strong>, acompañada justo a su lado de las <strong>equivalencias en las otras dos monedas</strong> en letra más pequeña según la tasa establecida.</li>
+      </ul>
       
       <h3>2. Registrar una Venta (+ Nueva Venta)</h3>
       <ul>
-        <li>Ingresa el nombre y el artículo.</li>
-        <li>Coloca el <strong>Monto Total</strong> y el <strong>Pago Inicial</strong>. Puedes seleccionar si el cliente pagó en USD, VES o COP; la app mostrará el equivalente en dólares abajo.</li>
+        <li>Ingresa el nombre del cliente y el artículo.</li>
+        <li>Coloca el <strong>Monto Total</strong> y el <strong>Pago Inicial</strong>. Puedes seleccionar si el cliente pactó o pagó en USD, Bs. o COP; la app mostrará el equivalente en dólares debajo.</li>
         <li>Define el número de cuotas y su periodicidad (semanal, quincenal, mensual o personalizada).</li>
-        <li>Verás un indicador: <strong>✅ montos ajustados</strong>. Si cambias manualmente una cuota y no cuadra, te pedirá ajustar.</li>
+        <li>Verifica que el indicador muestre <strong>✅ montos ajustados</strong> antes de guardar.</li>
       </ul>
 
       <h3>3. Registrar Abonos (Cobranza)</h3>
-      <p>Haz clic en <strong>+ Abonar</strong> sobre el cliente. Si te paga en Bolívares o Pesos, selecciona esa moneda. La app calculará los USD con la tasa del día y los aplicará automáticamente a la <strong>cuota más antigua pendiente</strong> (cascada FIFO).</p>
+      <p>Haz clic en <strong>+ Abonar</strong> sobre el cliente. Si te paga en Bolívares o Pesos, selecciona esa moneda. La app calculará los USD con la tasa vigente y los aplicará automáticamente a la <strong>cuota más antigua pendiente</strong> (cascada FIFO).</p>
 
       <h3>4. Panel de Vencidos ⛳</h3>
-      <p>En la pestaña <strong>Vencidos</strong> verás a los clientes morosos, cuánto deben y cuántos días de retraso tienen. El sistema calcula esto automáticamente usando la fecha actual de tu dispositivo.</p>
+      <p>En la pestaña <strong>Vencidos</strong> verás a los clientes morosos, cuánto deben (en tu moneda elegida + equivalencias) y cuántos días de retraso tienen según la fecha actual de tu dispositivo.</p>
 
       <h3>5. Cobranza Mensual 📅</h3>
       <p>Revisa cuánto dinero real ha entrado mes a mes (sumando iniciales y cuotas). Puedes filtrar por rango de fechas y ver el acumulado corrido de tu recuperación de capital.</p>
 
-      <h3>6. Reportes y Respaldos</h3>
+      <h3>6. Reportes y Respaldo en la Nube (☁️ Archivo JSON)</h3>
       <ul>
-        <li><strong>📄 PDF:</strong> Genera un reporte ejecutivo completo para imprimir o guardar.</li>
-        <li><strong>📥 CSV:</strong> Descarga una hoja de cálculo para Excel.</li>
-        <li><strong>☁️ Respaldo:</strong> Descarga tu base de datos JSON para guardarla en la nube.</li>
+        <li><strong>📄 PDF:</strong> Genera un reporte ejecutivo completo en tu moneda de visualización seleccionada para imprimir o guardar.</li>
+        <li><strong>📥 CSV:</strong> Descarga una hoja de cálculo compatible con Excel con los montos en las tres monedas.</li>
+        <li><strong>☁️ Respaldo (¿Qué es el archivo JSON y cómo usarlo?):</strong>
+          <div class="manual-box">
+            Como esta aplicación funciona de forma privada y sin internet directamente en la memoria de tu navegador, el botón <strong>⬇️ Descargar Copia de Seguridad (JSON)</strong> genera un archivo ligero que contiene toda tu base de datos intacta (clientes, ventas, abonos y tasas).<br><br>
+            <strong>¿Para qué te sirve?</strong><br>
+            1. <strong>Seguridad en la nube:</strong> Súbelo a Google Drive, OneDrive o envíatelo a tu propio WhatsApp para nunca perder tu información si cambias de teléfono/tablet o limpias el navegador.<br>
+            2. <strong>Uso en varios equipos:</strong> Puedes descargar el archivo JSON desde tu tablet, abrir la app en tu computadora o celular, pulsar <strong>📂 Seleccionar Archivo JSON</strong> y continuar trabajando exactamente donde quedaste.
+          </div>
+        </li>
       </ul>
     </div>
     <div class="modal-foot">
@@ -455,9 +501,12 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const round2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
 const fmtMoney = (n, cur = 'USD') => {
   const sym = cur === 'USD' ? '$' : cur === 'VES' ? 'Bs. ' : 'COP ';
-  return sym + (round2(n) || 0).toLocaleString('es-VE', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const dec = cur === 'COP' ? 0 : 2;
+  const val = cur === 'COP' ? Math.round(Number(n) || 0) : (round2(n) || 0);
+  return sym + val.toLocaleString('es-VE', {minimumFractionDigits: dec, maximumFractionDigits: dec});
 };
 
 /* ================= FECHAS ================= */
@@ -474,7 +523,8 @@ function mesLabel(key){ const [y,m] = key.split('-'); return `${MESES[+m-1]} ${y
 /* ================= ESTADO / PERSISTENCIA ================= */
 const LS = 'gvc_v2';
 let state = { 
-  theme: 'dark', 
+  theme: 'dark',
+  monedaVista: 'USD',
   tasas: { VES: 40.00, COP: 4000.00 },
   ventas: [] 
 };
@@ -486,6 +536,7 @@ function load(){
       const p = JSON.parse(raw); 
       if(p && Array.isArray(p.ventas)) state = p; 
       if(!state.tasas) state.tasas = { VES: 40.00, COP: 4000.00 };
+      if(!state.monedaVista) state.monedaVista = 'USD';
     }
   }catch(e){ console.warn('localStorage corrupto, iniciando vacío'); }
   if(!state.ventas) state.ventas = [];
@@ -495,6 +546,40 @@ function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e)
 function getTasa(moneda){
   if(moneda === 'USD') return 1;
   return state.tasas[moneda] || 1;
+}
+
+function convertirDesdeUSD(montoUSD, monedaDestino){
+  const m = Number(montoUSD) || 0;
+  if(monedaDestino === 'USD') return round2(m);
+  return round2(m * getTasa(monedaDestino));
+}
+
+/* ================= RENDERIZADOR MULTIMONEDA ================= */
+function renderMulti(montoUSD, opts = {}) {
+  const { clsMain = '', right = false, inline = false } = opts;
+  const principal = state.monedaVista || 'USD';
+  const orden = ['USD', 'COP', 'VES'];
+  const secundarias = orden.filter(c => c !== principal);
+
+  const valPrincipal = fmtMoney(convertirDesdeUSD(montoUSD, principal), principal);
+  const equivsHTML = secundarias.map(c => {
+    const val = fmtMoney(convertirDesdeUSD(montoUSD, c), c);
+    return `<span>≈ ${val}</span>`;
+  }).join('');
+
+  return `
+    <span class="mm-wrap ${right ? 'right' : ''}">
+      <b class="mm-main ${clsMain}">${valPrincipal}</b>
+      <span class="mm-equivs ${inline ? 'inline' : ''}">${equivsHTML}</span>
+    </span>`;
+}
+
+function textoMultiPlano(montoUSD) {
+  const principal = state.monedaVista || 'USD';
+  const secundarias = ['USD', 'COP', 'VES'].filter(c => c !== principal);
+  const pTxt = fmtMoney(convertirDesdeUSD(montoUSD, principal), principal);
+  const sTxt = secundarias.map(c => fmtMoney(convertirDesdeUSD(montoUSD, c), c)).join(' / ');
+  return `${pTxt} <span style="font-size:10px;color:#64748b;font-weight:normal">(${sTxt})</span>`;
 }
 
 /* ================= DOMINIO ================= */
@@ -549,27 +634,36 @@ function renderKPIs(){
   const porCobrarUSD = round2(Math.max(0, totalVendidoUSD - cobradoUSD));
   const p1 = totalVendidoUSD ? round2(cobradoUSD / totalVendidoUSD * 100) : 0;
   const p2 = totalVendidoUSD ? round2(vencidoUSD / totalVendidoUSD * 100) : 0;
+  const mon = state.monedaVista;
 
   $('#kpis').innerHTML = `
     <div class="kpi">
-      <small>Total vendido (USD)</small>
-      <b>${fmtMoney(totalVendidoUSD)}</b>
-      <span>${state.ventas.length} venta(s) registrada(s)</span>
+      <div>
+        <small class="kpi-lbl">Total vendido (${mon})</small>
+        ${renderMulti(totalVendidoUSD)}
+      </div>
+      <span class="kpi-sub">${state.ventas.length} venta(s) registrada(s)</span>
     </div>
     <div class="kpi">
-      <small>Cobrado (USD)</small>
-      <b class="ok">${fmtMoney(cobradoUSD)}</b>
-      <span>Inicial + abonos</span>
+      <div>
+        <small class="kpi-lbl">Cobrado (${mon})</small>
+        ${renderMulti(cobradoUSD, { clsMain: 'ok' })}
+      </div>
+      <span class="kpi-sub">Inicial + abonos</span>
     </div>
     <div class="kpi">
-      <small>Por cobrar (USD)</small>
-      <b>${fmtMoney(porCobrarUSD)}</b>
-      <span>Saldo pendiente total</span>
+      <div>
+        <small class="kpi-lbl">Por cobrar (${mon})</small>
+        ${renderMulti(porCobrarUSD)}
+      </div>
+      <span class="kpi-sub">Saldo pendiente total</span>
     </div>
     <div class="kpi">
-      <small>Vencido ⛳ (USD)</small>
-      <b class="bad">${fmtMoney(vencidoUSD)}</b>
-      <span>${morosos} cliente(s) en mora</span>
+      <div>
+        <small class="kpi-lbl">Vencido ⛳ (${mon})</small>
+        ${renderMulti(vencidoUSD, { clsMain: 'bad' })}
+      </div>
+      <span class="kpi-sub">${morosos} cliente(s) en mora</span>
     </div>
     <div class="kpi kpi-dona">
       <div class="dona" style="--p1:${p1};--p2:${p2}">
@@ -578,7 +672,7 @@ function renderKPIs(){
       <div class="leyenda">
         <span><i style="background:var(--ok)"></i>Cobrado ${p1.toFixed(1)}%</span>
         <span><i style="background:var(--danger)"></i>Vencido ${p2.toFixed(1)}%</span>
-        <span><i style="background:var(--accent)"></i>Por vencer ${(100-p1-p2).toFixed(1)}%</span>
+        <span><i style="background:var(--accent)"></i>Por vencer ${Math.max(0, 100-p1-p2).toFixed(1)}%</span>
       </div>
     </div>`;
 }
@@ -604,6 +698,7 @@ function renderLista(){
   if(tabActual === 'pagados')  items = items.filter(x => x.r.estado === 'PAGADA');
 
   items.sort((a,b) => b.v.fechaVenta.localeCompare(a.v.fechaVenta));
+  const mon = state.monedaVista;
 
   if(tabActual === 'vencidos'){
     if(!items.length){
@@ -613,24 +708,26 @@ function renderLista(){
       const totalVenc = round2(items.reduce((s,x) => s + x.r.montoVencido, 0));
       $('#vistaVencidos').innerHTML = `
         <div class="panel-box">
-          <table class="tbl">
-            <thead><tr>
-              <th>Cliente</th><th>Artículo</th>
-              <th class="num">Monto vencido (USD)</th><th class="num">Días de retraso</th>
-            </tr></thead>
-            <tbody>
-              ${items.map(({v,r}) => `
-                <tr data-ver="${v.id}">
-                  <td><b>⛳ ${esc(v.cliente)}</b></td>
-                  <td style="color:var(--muted)">${esc(v.articulo)}</td>
-                  <td class="num" style="color:var(--danger);font-weight:700">${fmtMoney(r.montoVencido)}</td>
-                  <td class="num"><span class="badge b-vencida">${r.diasRetraso} día(s)</span></td>
-                </tr>`).join('')}
-            </tbody>
-          </table>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr>
+                <th>Cliente</th><th>Artículo</th>
+                <th class="num">Monto vencido (${mon})</th><th class="num">Días de retraso</th>
+              </tr></thead>
+              <tbody>
+                ${items.map(({v,r}) => `
+                  <tr data-ver="${v.id}">
+                    <td><b>⛳ ${esc(v.cliente)}</b></td>
+                    <td style="color:var(--muted)">${esc(v.articulo)}</td>
+                    <td class="num">${renderMulti(r.montoVencido, { clsMain: 'bad', right: true })}</td>
+                    <td class="num"><span class="badge b-vencida">${r.diasRetraso} día(s)</span></td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
           <div class="total-final">
-            <span>TOTAL DEUDA VENCIDA (USD)</span>
-            <b>${fmtMoney(totalVenc)}</b>
+            <span>TOTAL DEUDA VENCIDA (${mon})</span>
+            ${renderMulti(totalVenc, { clsMain: 'bad', right: true, inline: true })}
           </div>
         </div>`;
       $$('#vistaVencidos tr[data-ver]').forEach(tr =>
@@ -654,7 +751,7 @@ function renderLista(){
     
     const infoVenta = v.monedaOriginal === 'USD' 
       ? '' 
-      : `<br><span style="font-size:10px;color:var(--accent)">Ref: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)}</span>`;
+      : `<br><span style="font-size:10px;color:var(--accent)">Pactado: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)}</span>`;
 
     return `
       <article class="card ${mora ? 'mora' : ''}">
@@ -666,10 +763,10 @@ function renderLista(){
           <span class="badge ${badge}">${txtEstado}</span>
         </div>
         <div class="grid4">
-          <div><small>Precio (USD)</small><b>${fmtMoney(v.montoTotalUSD)}</b></div>
-          <div><small>Abonado (USD)</small><b>${fmtMoney(r.totalPagadoUSD)}</b></div>
-          <div><small>Saldo (USD)</small><b style="color:${r.saldoTotal > 0 ? 'var(--warn)' : 'var(--ok)'}">${fmtMoney(r.saldoTotal)}</b></div>
-          <div><small>Próx. vence</small><b style="font-size:12.5px">${r.proxima ? fmtFecha(r.proxima.fechaVencimiento) : '—'}</b></div>
+          <div><small class="g-lbl">Precio (${mon})</small>${renderMulti(v.montoTotalUSD)}</div>
+          <div><small class="g-lbl">Abonado (${mon})</small>${renderMulti(r.totalPagadoUSD)}</div>
+          <div><small class="g-lbl">Saldo (${mon})</small><span style="color:${r.saldoTotal > 0 ? 'var(--warn)' : 'var(--ok)'}">${renderMulti(r.saldoTotal)}</span></div>
+          <div><small class="g-lbl">Próx. vence</small><b style="font-size:12.5px">${r.proxima ? fmtFecha(r.proxima.fechaVencimiento) : '—'}</b></div>
         </div>
         <div class="barra"><span style="width:${pct}%"></span></div>
         <div class="card-foot">
@@ -715,33 +812,36 @@ function renderCobranza(){
   }
   const max = Math.max(...data.map(d => d.total), 1);
   const gran = data[data.length - 1].acumulado;
+  const mon = state.monedaVista;
 
   $('#cobTabla').innerHTML = `
     <div class="panel-box">
-      <table class="tbl">
-        <thead><tr>
-          <th>Mes</th>
-          <th class="num">Inicial (USD)</th>
-          <th class="num">Cuotas (USD)</th>
-          <th class="num">Total del mes</th>
-          <th class="num">Acumulado</th>
-          <th style="width:130px">Proporción</th>
-        </tr></thead>
-        <tbody>
-          ${data.map(d => `
-            <tr style="cursor:default">
-              <td><b style="text-transform:capitalize">${d.label}</b></td>
-              <td class="num">${fmtMoney(d.inicial)}</td>
-              <td class="num">${fmtMoney(d.cuotas)}</td>
-              <td class="num" style="font-weight:700">${fmtMoney(d.total)}</td>
-              <td class="num acum">${fmtMoney(d.acumulado)}</td>
-              <td><div class="cob-bar"><span style="width:${(d.total / max * 100).toFixed(1)}%"></span></div></td>
-            </tr>`).join('')}
-        </tbody>
-      </table>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr>
+            <th>Mes</th>
+            <th class="num">Inicial (${mon})</th>
+            <th class="num">Cuotas (${mon})</th>
+            <th class="num">Total del mes</th>
+            <th class="num">Acumulado</th>
+            <th style="width:120px">Proporción</th>
+          </tr></thead>
+          <tbody>
+            ${data.map(d => `
+              <tr style="cursor:default">
+                <td><b style="text-transform:capitalize">${d.label}</b></td>
+                <td class="num">${renderMulti(d.inicial, { right: true })}</td>
+                <td class="num">${renderMulti(d.cuotas, { right: true })}</td>
+                <td class="num">${renderMulti(d.total, { right: true })}</td>
+                <td class="num acum">${renderMulti(d.acumulado, { clsMain: 'ok', right: true })}</td>
+                <td><div class="cob-bar"><span style="width:${(d.total / max * 100).toFixed(1)}%"></span></div></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
       <div class="total-final" style="background:rgba(52,211,153,.10);border-top-color:rgba(52,211,153,.3)">
-        <span>RECUPERACIÓN TOTAL DE CAPITAL EN EL RANGO (USD)</span>
-        <b style="color:var(--ok)">${fmtMoney(gran)}</b>
+        <span>RECUPERACIÓN TOTAL DE CAPITAL EN EL RANGO (${mon})</span>
+        ${renderMulti(gran, { clsMain: 'ok', right: true, inline: true })}
       </div>
     </div>`;
 }
@@ -750,13 +850,21 @@ function renderCobranza(){
 function exportarCSV(){
   if(!state.ventas.length) return toast('⚠ No hay ventas para exportar', 'bad');
   
-  const rows = [['Cliente','Articulo','Fecha Venta','Monto USD','Pago Inicial USD','Abonos USD','Saldo USD','Estado','Moneda Original']];
+  const rows = [[
+    'Cliente','Articulo','Fecha Venta',
+    'Monto USD','Monto COP','Monto VES',
+    'Abonado USD','Abonado COP','Abonado VES',
+    'Saldo USD','Saldo COP','Saldo VES',
+    'Estado','Moneda Original'
+  ]];
   state.ventas.forEach(v => {
     const r = resumenVenta(v);
     rows.push([
-      v.cliente, v.articulo, v.fechaVenta, 
-      v.montoTotalUSD, v.pagoInicialUSD, totalAbonos(v), 
-      r.saldoTotal, r.estado, v.monedaOriginal
+      `"${v.cliente}"`, `"${v.articulo}"`, v.fechaVenta,
+      v.montoTotalUSD, convertirDesdeUSD(v.montoTotalUSD, 'COP'), convertirDesdeUSD(v.montoTotalUSD, 'VES'),
+      r.totalPagadoUSD, convertirDesdeUSD(r.totalPagadoUSD, 'COP'), convertirDesdeUSD(r.totalPagadoUSD, 'VES'),
+      r.saldoTotal, convertirDesdeUSD(r.saldoTotal, 'COP'), convertirDesdeUSD(r.saldoTotal, 'VES'),
+      r.estado, v.monedaOriginal
     ]);
   });
   
@@ -768,7 +876,7 @@ function exportarCSV(){
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  toast('✅ Archivo CSV descargado', 'ok');
+  toast('✅ Archivo CSV multimoneda descargado', 'ok');
 }
 
 function generarReportePDF() {
@@ -780,42 +888,43 @@ function generarReportePDF() {
     cobrado += r.totalPagadoUSD;
     vencido += r.montoVencido;
   });
+  const mon = state.monedaVista;
   
   win.document.write(`
     <html><head><title>Reporte Ejecutivo - Gestor de Ventas</title>
     <style>
-      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 40px; color: #333; max-width: 900px; margin: 0 auto; }
-      .header { text-align: center; border-bottom: 3px solid #22d3ee; padding-bottom: 20px; margin-bottom: 30px; }
-      .header h1 { margin: 0 0 5px 0; color: #0f172a; font-size: 24px; }
-      .header p { margin: 2px 0; font-size: 14px; color: #555; }
-      .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
-      .kpi { background: #f8fafc; border: 1px solid #e2e8f0; padding: 15px; border-radius: 8px; text-align: center; }
-      .kpi small { display: block; font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; margin-bottom: 5px; }
-      .kpi b { font-size: 18px; color: #0f172a; }
+      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 32px; color: #333; max-width: 960px; margin: 0 auto; }
+      .header { text-align: center; border-bottom: 3px solid #22d3ee; padding-bottom: 18px; margin-bottom: 24px; }
+      .header h1 { margin: 0 0 5px 0; color: #0f172a; font-size: 23px; }
+      .header p { margin: 2px 0; font-size: 13px; color: #555; }
+      .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+      .kpi { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px; border-radius: 8px; text-align: center; }
+      .kpi small { display: block; font-size: 11px; text-transform: uppercase; color: #64748b; font-weight: bold; margin-bottom: 6px; }
+      .kpi b { font-size: 16px; color: #0f172a; display: block; }
       .kpi.ok b { color: #059669; }
       .kpi.bad b { color: #dc2626; }
-      table { width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 12px; }
-      th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 28px; font-size: 11.5px; }
+      th, td { border: 1px solid #cbd5e1; padding: 9px; text-align: left; }
       th { background: #f1f5f9; font-weight: bold; color: #333; }
       .num { text-align: right; }
-      .footer { text-align: center; font-size: 11px; color: #888; margin-top: 40px; border-top: 1px solid #eee; padding-top: 15px; }
+      .footer { text-align: center; font-size: 11px; color: #888; margin-top: 36px; border-top: 1px solid #eee; padding-top: 14px; }
       @media print { body { padding: 0; } .kpi { break-inside: avoid; } tr { break-inside: avoid; } }
     </style></head><body>
       <div class="header">
         <h1>Producciones e Inversiones Sathya</h1>
-        <p>Reporte Ejecutivo de Ventas y Cobranzas (USD)</p>
-        <p>Generado el: ${new Date().toLocaleString('es-VE')}</p>
+        <p>Reporte Ejecutivo de Ventas y Cobranzas (Moneda Principal: ${mon})</p>
+        <p>Tasas de referencia: 1 USD = ${fmtMoney(state.tasas.VES, 'VES')} | ${fmtMoney(state.tasas.COP, 'COP')} · Generado el: ${new Date().toLocaleString('es-VE')}</p>
       </div>
       
       <div class="kpis">
-        <div class="kpi"><small>Cartera Total</small><b>${fmtMoney(totalVendido)}</b></div>
-        <div class="kpi ok"><small>Capital Recuperado</small><b>${fmtMoney(cobrado)}</b></div>
-        <div class="kpi bad"><small>Deuda Vencida</small><b>${fmtMoney(vencido)}</b></div>
+        <div class="kpi"><small>Cartera Total</small><b>${textoMultiPlano(totalVendido)}</b></div>
+        <div class="kpi ok"><small>Capital Recuperado</small><b>${textoMultiPlano(cobrado)}</b></div>
+        <div class="kpi bad"><small>Deuda Vencida</small><b>${textoMultiPlano(vencido)}</b></div>
       </div>
 
       <h3>Listado General de Ventas</h3>
       <table>
-        <thead><tr><th>Cliente</th><th>Artículo</th><th>Fecha</th><th>Monto USD</th><th>Abonado USD</th><th>Saldo USD</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Cliente</th><th>Artículo</th><th>Fecha</th><th class="num">Monto (${mon})</th><th class="num">Abonado (${mon})</th><th class="num">Saldo (${mon})</th><th>Estado</th></tr></thead>
         <tbody>
           ${state.ventas.map(v => {
             const r = resumenVenta(v);
@@ -823,10 +932,10 @@ function generarReportePDF() {
               <td>${v.cliente}</td>
               <td>${v.articulo}</td>
               <td>${fmtFecha(v.fechaVenta)}</td>
-              <td class="num">${fmtMoney(v.montoTotalUSD)}</td>
-              <td class="num">${fmtMoney(r.totalPagadoUSD)}</td>
-              <td class="num"><b>${fmtMoney(r.saldoTotal)}</b></td>
-              <td style="color:${r.estado === 'VENCIDA' ? '#dc2626' : r.estado === 'PAGADA' ? '#059669' : '#333'}">${r.estado}</td>
+              <td class="num">${textoMultiPlano(v.montoTotalUSD)}</td>
+              <td class="num">${textoMultiPlano(r.totalPagadoUSD)}</td>
+              <td class="num"><b>${textoMultiPlano(r.saldoTotal)}</b></td>
+              <td style="color:${r.estado === 'VENCIDA' ? '#dc2626' : r.estado === 'PAGADA' ? '#059669' : '#333'};font-weight:bold">${r.estado}</td>
             </tr>`;
           }).join('')}
         </tbody>
@@ -843,12 +952,12 @@ function generarReportePDF() {
 }
 
 function descargarRespaldo() {
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state));
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
   const dlAnchorElem = document.createElement('a');
   dlAnchorElem.setAttribute("href", dataStr);
   dlAnchorElem.setAttribute("download", `Respaldo_Gestor_${todayISO()}.json`);
   dlAnchorElem.click();
-  toast('✅ Respaldo descargado. Guárdalo en tu nube.', 'ok');
+  toast('✅ Respaldo JSON descargado. Guárdalo en tu nube.', 'ok');
 }
 
 function restaurarRespaldo(e) {
@@ -862,7 +971,11 @@ function restaurarRespaldo(e) {
       
       if(confirm("⚠️ Esto reemplazará todos los datos actuales. ¿Continuar?")) {
         state = parsed;
+        if(!state.monedaVista) state.monedaVista = 'USD';
+        if(!state.tasas) state.tasas = { VES: 40.00, COP: 4000.00 };
         save();
+        $('#selMonedaVista').value = state.monedaVista;
+        aplicarTema();
         render();
         cerrarModal('modalRespaldo');
         toast('✅ Base de datos restaurada con éxito', 'ok');
@@ -872,7 +985,7 @@ function restaurarRespaldo(e) {
     }
   };
   reader.readAsText(file);
-  e.target.value = ''; // Limpiar input
+  e.target.value = '';
 }
 
 /* ================= IMPRIMIR RECORDATORIO (Individual) ================= */
@@ -880,52 +993,54 @@ function imprimirRecordatorio(){
   const v = state.ventas.find(x => x.id === detalleId);
   if(!v) return;
   const r = resumenVenta(v);
+  const mon = state.monedaVista;
   
   const win = window.open('', '_blank');
   win.document.write(`
     <html><head><title>Recordatorio - ${v.cliente}</title>
     <style>
-      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #333; max-width: 800px; margin: 0 auto; }
-      .header { text-align: center; margin-bottom: 30px; border-bottom: 2px dashed #ccc; padding-bottom: 15px; }
+      body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 30px; color: #333; max-width: 820px; margin: 0 auto; }
+      .header { text-align: center; margin-bottom: 24px; border-bottom: 2px dashed #ccc; padding-bottom: 15px; }
       .header h1 { margin: 0 0 5px 0; color: #0f172a; font-size: 22px; }
       .header p { margin: 2px 0; font-size: 13px; color: #555; }
-      .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px; margin-bottom: 25px; }
+      .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13.5px; margin-bottom: 22px; }
       .info b { color: #0f172a; }
-      table { width: 100%; border-collapse: collapse; margin-bottom: 25px; font-size: 13px; }
-      th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 12px; }
+      th, td { border: 1px solid #ddd; padding: 9px; text-align: left; }
       th { background: #f8fafc; font-weight: bold; color: #333; }
       .mora { color: #dc2626; font-weight: bold; }
-      .total-box { text-align: right; font-size: 18px; padding: 15px; background: #f8fafc; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 30px; }
-      .total-box span { color: #dc2626; font-weight: bold; }
-      .footer { text-align: center; font-size: 11px; color: #888; margin-top: 40px; border-top: 1px solid #eee; padding-top: 15px; }
+      .total-box { text-align: right; font-size: 16px; padding: 15px; background: #f8fafc; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 28px; }
+      .total-box b { color: #dc2626; }
+      .footer { text-align: center; font-size: 11px; color: #888; margin-top: 36px; border-top: 1px solid #eee; padding-top: 14px; }
     </style></head><body>
       <div class="header">
         <h1>Producciones e Inversiones Sathya</h1>
-        <p>Estado de Cuenta y Recordatorio de Pago</p>
+        <p>Estado de Cuenta y Recordatorio de Pago (Moneda Principal: ${mon})</p>
+        <p>Tasas de referencia: 1 USD = ${fmtMoney(state.tasas.VES, 'VES')} | ${fmtMoney(state.tasas.COP, 'COP')}</p>
       </div>
       <div class="info">
         <div><b>Cliente:</b> ${v.cliente}</div>
         <div><b>Artículo:</b> ${v.articulo}</div>
         <div><b>Fecha de Venta:</b> ${fmtFecha(v.fechaVenta)}</div>
         <div><b>Estado:</b> ${r.estado}</div>
-        <div><b>Precio Total (USD):</b> ${fmtMoney(v.montoTotalUSD)}</div>
-        <div><b>Abonos Registrados (USD):</b> ${fmtMoney(r.totalPagadoUSD)}</div>
+        <div><b>Precio Total:</b> ${textoMultiPlano(v.montoTotalUSD)}</div>
+        <div><b>Abonos Registrados:</b> ${textoMultiPlano(r.totalPagadoUSD)}</div>
       </div>
       <table>
-        <thead><tr><th>#</th><th>Vencimiento</th><th>Monto (USD)</th><th>Pagado (USD)</th><th>Saldo (USD)</th><th>Estado</th></tr></thead>
+        <thead><tr><th>#</th><th>Vencimiento</th><th>Monto (${mon})</th><th>Pagado (${mon})</th><th>Saldo (${mon})</th><th>Estado</th></tr></thead>
         <tbody>
           ${r.cuotas.map(c => `<tr>
             <td>${c.nro}</td>
             <td>${fmtFecha(c.fechaVencimiento)}</td>
-            <td>${fmtMoney(c.montoUSD)}</td>
-            <td>${fmtMoney(c.pagado)}</td>
-            <td>${fmtMoney(c.saldo)}</td>
+            <td>${textoMultiPlano(c.montoUSD)}</td>
+            <td>${textoMultiPlano(c.pagado)}</td>
+            <td>${textoMultiPlano(c.saldo)}</td>
             <td class="${c.estado === 'VENCIDA' ? 'mora' : ''}">${c.estado}</td>
           </tr>`).join('')}
         </tbody>
       </table>
       <div class="total-box">
-        Saldo Pendiente Total (USD): <span>${fmtMoney(r.saldoTotal)}</span>
+        Saldo Pendiente Total (${mon}): <b>${textoMultiPlano(r.saldoTotal)}</b>
       </div>
       <div class="footer">
         <p>Gracias por su preferencia.</p>
@@ -950,8 +1065,12 @@ function actualizarHints() {
   const uMonto = getMontoUSD('#fMonto', '#fMoneda');
   const uInicial = getMontoUSD('#fInicial', '#fMonedaInicial');
   
-  $('#hintMonto').textContent = uMonto > 0 ? `≈ $${uMonto.toFixed(2)} USD` : '';
-  $('#hintInicial').textContent = uInicial > 0 ? `≈ $${uInicial.toFixed(2)} USD` : '';
+  $('#hintMonto').textContent = uMonto > 0 
+    ? `≈ $${uMonto.toFixed(2)} USD · ${fmtMoney(convertirDesdeUSD(uMonto, 'COP'), 'COP')} · ${fmtMoney(convertirDesdeUSD(uMonto, 'VES'), 'VES')}` 
+    : '';
+  $('#hintInicial').textContent = uInicial > 0 
+    ? `≈ $${uInicial.toFixed(2)} USD · ${fmtMoney(convertirDesdeUSD(uInicial, 'COP'), 'COP')} · ${fmtMoney(convertirDesdeUSD(uInicial, 'VES'), 'VES')}` 
+    : '';
 }
 
 function generarCuotas(){
@@ -1026,7 +1145,7 @@ function abrirModalVenta(ventaId = null){
   $('#fMonto').value = v ? v.montoTotalOriginal : '';
   $('#fMoneda').value = v ? v.monedaOriginal : 'USD';
   $('#fInicial').value = v ? v.pagoInicialOriginal : 0;
-  $('#fMonedaInicial').value = v ? v.monedaOriginal : 'USD'; // Asumimos misma moneda para inicial
+  $('#fMonedaInicial').value = v ? v.monedaOriginal : 'USD';
   
   $('#fFecha').value = v ? v.fechaVenta : todayISO();
   $('#fNCuotas').value = v ? v.cuotas.length : 3;
@@ -1144,50 +1263,53 @@ function abrirDetalle(id){
   const v = state.ventas.find(x => x.id === id);
   if(!v) return;
   const r = resumenVenta(v);
+  const mon = state.monedaVista;
 
   const badge = r.estado === 'VENCIDA' ? 'b-vencida' : r.estado === 'PAGADA' ? 'b-pagada' : 'b-pendiente';
   const cuotaBadge = e => e === 'PAGADA' ? 'b-pagada' : e === 'VENCIDA' ? 'b-vencida' : e === 'PARCIAL' ? 'b-parcial' : 'b-pendiente';
 
-  let infoOrig = `<div style="margin-top:6px; font-size:12px; color:var(--muted);">
-    Ref: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)} (Tasa: ${getTasa(v.monedaOriginal).toFixed(2)})</div>`;
+  let infoOrig = `<div style="margin-top:6px; font-size:11.5px; color:var(--muted);">
+    Operación pactada en: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)}</div>`;
 
   $('#dTitulo').textContent = (r.estado === 'VENCIDA' ? '⛳ ' : '') + v.cliente;
   $('#dBody').innerHTML = `
     <div class="info-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
         <div>
-          <div style="font-size:12px;color:var(--muted)">${esc(v.articulo)} · vendido el ${fmtFecha(v.fechaVenta)}</div>
-          <div style="margin-top:4px; font-size:18px"><b>${fmtMoney(v.montoTotalUSD)} USD</b></div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${esc(v.articulo)} · vendido el ${fmtFecha(v.fechaVenta)}</div>
+          <div>${renderMulti(v.montoTotalUSD, { inline: true })}</div>
           ${infoOrig}
         </div>
         <span class="badge ${badge}">${r.estado}</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px;border-top:1px solid var(--border);padding-top:15px">
-        <div><small style="color:var(--muted);font-size:10.5px">PAGO INICIAL</small><div><b style="font-size:14px">${fmtMoney(v.pagoInicialUSD)}</b></div></div>
-        <div><small style="color:var(--muted);font-size:10.5px">ABONOS</small><div><b style="font-size:14px">${fmtMoney(totalAbonos(v))}</b></div></div>
-        <div><small style="color:var(--muted);font-size:10.5px">SALDO</small><div><b style="font-size:14px;color:${r.saldoTotal>0?'var(--warn)':'var(--ok)'}">${fmtMoney(r.saldoTotal)}</b></div></div>
+        <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">PAGO INICIAL (${mon})</small>${renderMulti(v.pagoInicialUSD)}</div>
+        <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">ABONOS (${mon})</small>${renderMulti(totalAbonos(v))}</div>
+        <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">SALDO (${mon})</small><span style="color:${r.saldoTotal>0?'var(--warn)':'var(--ok)'}">${renderMulti(r.saldoTotal)}</span></div>
       </div>
       ${r.diasRetraso > 0 ? `<div style="margin-top:11px;font-size:12px;color:var(--danger)">⛳ ${r.diasRetraso} día(s) de retraso sobre la cuota más antigua</div>` : ''}
     </div>
 
-    <div class="sec-title">Cronograma de cuotas (en USD)</div>
-    <table class="tbl">
-      <thead><tr>
-        <th>#</th><th>Vence</th><th class="num">Monto</th>
-        <th class="num">Pagado</th><th class="num">Saldo</th><th>Estado</th>
-      </tr></thead>
-      <tbody>
-        ${r.cuotas.map(c => `
-          <tr style="cursor:default">
-            <td style="color:var(--muted)">${c.nro}</td>
-            <td>${fmtFecha(c.fechaVencimiento)}</td>
-            <td class="num">${fmtMoney(c.montoUSD)}</td>
-            <td class="num" style="color:var(--ok)">${fmtMoney(c.pagado)}</td>
-            <td class="num" style="font-weight:700">${fmtMoney(c.saldo)}</td>
-            <td><span class="badge ${cuotaBadge(c.estado)}">${c.estado}</span></td>
-          </tr>`).join('')}
-      </tbody>
-    </table>
+    <div class="sec-title">Cronograma de cuotas (${mon})</div>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr>
+          <th>#</th><th>Vence</th><th class="num">Monto</th>
+          <th class="num">Pagado</th><th class="num">Saldo</th><th>Estado</th>
+        </tr></thead>
+        <tbody>
+          ${r.cuotas.map(c => `
+            <tr style="cursor:default">
+              <td style="color:var(--muted)">${c.nro}</td>
+              <td>${fmtFecha(c.fechaVencimiento)}</td>
+              <td class="num">${renderMulti(c.montoUSD, { right: true })}</td>
+              <td class="num">${renderMulti(c.pagado, { clsMain: 'ok', right: true })}</td>
+              <td class="num">${renderMulti(c.saldo, { right: true })}</td>
+              <td><span class="badge ${cuotaBadge(c.estado)}">${c.estado}</span></td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
 
     <div class="sec-title">Historial de pagos</div>
     ${v.movimientos.length ? `<ul class="movs">
@@ -1195,9 +1317,9 @@ function abrirDetalle(id){
         <li>
           <span>
             <span class="tipo">${m.tipo === 'INICIAL' ? 'Pago inicial' : 'Abono'}</span> · ${fmtFecha(m.fecha)}
-            ${m.monedaOriginal !== 'USD' ? `<br><span style="font-size:10.5px;color:var(--muted)">${fmtMoney(m.montoOriginal, m.monedaOriginal)} a tasa ${m.tasaAplicada.toFixed(2)}</span>` : ''}
+            ${m.monedaOriginal !== 'USD' ? `<br><span style="font-size:10.5px;color:var(--muted)">Pagado: ${fmtMoney(m.montoOriginal, m.monedaOriginal)} (Tasa: ${m.tasaAplicada.toFixed(2)})</span>` : ''}
           </span>
-          <b style="color:var(--ok)">${fmtMoney(m.montoUSD)}</b>
+          ${renderMulti(m.montoUSD, { clsMain: 'ok', right: true })}
         </li>`).join('')}
     </ul>` : `<div class="empty-mini">Sin pagos registrados.</div>`}
   `;
@@ -1211,7 +1333,9 @@ let abonoVentaId = null;
 
 function actualizarHintAbono() {
   const uMonto = getMontoUSD('#aMonto', '#aMoneda');
-  $('#hintAbono').textContent = uMonto > 0 ? `≈ $${uMonto.toFixed(2)} USD` : '';
+  $('#hintAbono').textContent = uMonto > 0 
+    ? `≈ $${uMonto.toFixed(2)} USD · ${fmtMoney(convertirDesdeUSD(uMonto, 'COP'), 'COP')} · ${fmtMoney(convertirDesdeUSD(uMonto, 'VES'), 'VES')}` 
+    : '';
 }
 
 function abrirAbono(id){
@@ -1221,13 +1345,16 @@ function abrirAbono(id){
   const r = resumenVenta(v);
   
   $('#aInfo').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div><b>${esc(v.cliente)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(v.articulo)}</div></div>
-      <div style="text-align:right"><small style="color:var(--muted);font-size:10.5px">SALDO PENDIENTE</small><div><b style="color:var(--warn)">${fmtMoney(r.saldoTotal)}</b></div></div>
+      <div style="text-align:right">
+        <small style="color:var(--muted);font-size:10.5px;display:block">SALDO PENDIENTE</small>
+        <span style="color:var(--warn)">${renderMulti(r.saldoTotal, { right: true })}</span>
+      </div>
     </div>`;
   
   $('#aMonto').value = '';
-  $('#aMoneda').value = 'USD';
+  $('#aMoneda').value = state.monedaVista || 'USD';
   $('#aFecha').value = todayISO();
   
   actualizarHintAbono();
@@ -1241,6 +1368,7 @@ function renderPreviewAbono(){
   const v = state.ventas.find(x => x.id === abonoVentaId);
   const montoUSD = getMontoUSD('#aMonto', '#aMoneda');
   const box = $('#aPreview');
+  const mon = state.monedaVista;
   if(!v){ box.innerHTML = ''; return; }
   if(montoUSD <= 0){ box.innerHTML = `<div class="empty-mini">Ingresa un monto para ver la aplicación…</div>`; return; }
 
@@ -1260,12 +1388,12 @@ function renderPreviewAbono(){
       <div class="movs" style="margin-bottom:7px">
         <li style="list-style:none;display:flex;justify-content:space-between">
           <span>Cuota #${f.c.nro} <span class="tipo">· vence ${fmtFecha(f.c.fechaVencimiento)}</span></span>
-          <span><b style="color:var(--ok)">+${fmtMoney(f.aplica)}</b>
-          <span class="tipo"> → queda ${fmtMoney(f.nuevoSaldo)}</span></span>
+          <span><b style="color:var(--ok)">+${fmtMoney(convertirDesdeUSD(f.aplica, mon), mon)}</b>
+          <span class="tipo"> → queda ${fmtMoney(convertirDesdeUSD(f.nuevoSaldo, mon), mon)}</span></span>
         </li>
       </div>`).join('')}
-    ${resto > 0.005 ? `<div class="indicador bad" style="font-size:12px">⚠ Excede el saldo pendiente. Máximo aplicable en USD: ${fmtMoney(round2(montoUSD - resto))}</div>` : ''}
-    ${montoUSD > r.saldoTotal + 0.01 ? `<div class="indicador bad" style="font-size:12px">⚠ El abono supera el saldo total (${fmtMoney(r.saldoTotal)})</div>` : ''}
+    ${resto > 0.005 ? `<div class="indicador bad" style="font-size:12px">⚠ Excede el saldo pendiente. Máximo aplicable: ${fmtMoney(convertirDesdeUSD(round2(montoUSD - resto), mon), mon)}</div>` : ''}
+    ${montoUSD > r.saldoTotal + 0.01 ? `<div class="indicador bad" style="font-size:12px">⚠ El abono supera el saldo total (${fmtMoney(convertirDesdeUSD(r.saldoTotal, mon), mon)})</div>` : ''}
   `;
 }
 
@@ -1301,7 +1429,7 @@ function guardarAbono(){
   render();
 
   if(nuevo.saldoTotal <= 0.005) toast('🎉 ¡Venta pagada en su totalidad!', 'ok');
-  else toast(`✅ Abono registrado: ${fmtMoney(montoOrig, monedaOrig)} = ${fmtMoney(montoUSD)}`, 'ok');
+  else toast(`✅ Abono registrado: ${fmtMoney(montoOrig, monedaOrig)} (≈ ${fmtMoney(montoUSD)})`, 'ok');
 }
 
 /* ================= MODAL: TASAS ================= */
@@ -1320,7 +1448,7 @@ function guardarTasas() {
   save();
   cerrarModal('modalTasas');
   render();
-  toast('✅ Tasas actualizadas', 'ok');
+  toast('✅ Tasas actualizadas y equivalencias recalculadas', 'ok');
 }
 
 /* ================= MODALES GENÉRICOS ================= */
@@ -1364,6 +1492,16 @@ function render(){
 }
 
 /* ================= EVENTOS ================= */
+// Selector de moneda principal de visualización
+$('#selMonedaVista').addEventListener('change', e => {
+  state.monedaVista = e.target.value;
+  save();
+  render();
+  if($('#modalDetalle').classList.contains('open') && detalleId) abrirDetalle(detalleId);
+  const nombres = { USD: 'Dólares ($ USD)', COP: 'Pesos Colombianos (COP)', VES: 'Bolívares (Bs.)' };
+  toast(`💱 Vista principal cambiada a ${nombres[state.monedaVista]}`, 'ok');
+});
+
 // Tema
 $('#btnTheme').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -1423,7 +1561,7 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape') $$('.modal.open').forEach(m => m.classList.remove('open'));
 });
 
-// Formulario de venta (Cambios en montos/monedas)
+// Formulario de venta
 ['#fMonto', '#fInicial', '#fMoneda', '#fMonedaInicial', '#fNCuotas', '#fFecha', '#fPeriodo', '#fPeriodoCustom'].forEach(sel => {
   $(sel).addEventListener('input', () => {
     if($('#fPeriodo').value === 'custom') $('#wrapCustom').hidden = false;
@@ -1488,6 +1626,7 @@ window.addEventListener('focus', render);
 
 /* ================= INICIALIZACIÓN ================= */
 load();
+$('#selMonedaVista').value = state.monedaVista;
 aplicarTema();
 render();
 </script>
