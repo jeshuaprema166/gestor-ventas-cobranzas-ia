@@ -631,7 +631,7 @@ label input,label select{margin-top:5px}
       
       <h3>1. Configuración Multimoneda y Selector de Visualización (👁️ Ver en / 💱 Tasas)</h3>
       <ul>
-        <li><strong>💱 Tasas:</strong> Antes de operar, define a cuánto equivale <strong>1 Dólar (USD)</strong> en Bolívares (Bs.) y Pesos Colombianos (COP). La app protege tu capital calculando todas las deudas internamente en Dólares base.</li>
+        <li><strong>💱 Tasas:</strong> Antes de operar, define a cuánto equivale <strong>1 Dólar (USD)</strong> en Bolívares (Bs.) y Pesos Colombianos (COP). La app protege tu capital calculando todas las deudas internamente en Dólares base con alta precisión decimal.</li>
         <li><strong>👁️ Ver en ($ USD / COP / Bs.):</strong> En la barra superior cuentas con el <strong>Selector de Moneda Principal</strong>. Al elegir cualquiera de las tres monedas, todos los indicadores superiores, tarjetas de clientes, saldos, reportes PDF y recibos mostrarán esa moneda como <strong>cifra principal en grande</strong>, acompañada justo a su lado de las <strong>equivalencias en las otras dos monedas</strong> en letra más pequeña según la tasa establecida (mostrando los montos en Bs. y COP en números enteros para una lectura limpia).</li>
       </ul>
       
@@ -683,6 +683,7 @@ const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const round2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+const round6 = n => Math.round((Number(n) + Number.EPSILON) * 1000000) / 1000000;
 const roundPorMoneda = (n, cur = 'USD') => (cur === 'COP' || cur === 'VES') ? Math.round(Number(n) || 0) : round2(n);
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -716,6 +717,35 @@ let state = {
   ventas: [] 
 };
 
+function normalizarPrecisionVentas(){
+  if(!Array.isArray(state.ventas)) return;
+  state.ventas.forEach(v => {
+    if(v.monedaOriginal && v.monedaOriginal !== 'USD' && v.montoTotalOriginal !== undefined){
+      const tasa = getTasa(v.monedaOriginal);
+      const exactoUSD = round6(v.montoTotalOriginal / tasa);
+      if(Math.abs(exactoUSD - v.montoTotalUSD) < 0.01){
+        v.montoTotalUSD = exactoUSD;
+      }
+      if(v.pagoInicialOriginal !== undefined){
+        const iniExactoUSD = round6(v.pagoInicialOriginal / tasa);
+        if(Math.abs(iniExactoUSD - v.pagoInicialUSD) < 0.01){
+          v.pagoInicialUSD = iniExactoUSD;
+        }
+      }
+      if(Array.isArray(v.cuotas)){
+        v.cuotas.forEach(c => {
+          if(c.montoOriginal !== undefined && c.monedaOriginal === v.monedaOriginal){
+            const cExactoUSD = round6(c.montoOriginal / tasa);
+            if(Math.abs(cExactoUSD - c.montoUSD) < 0.01){
+              c.montoUSD = cExactoUSD;
+            }
+          }
+        });
+      }
+    }
+  });
+}
+
 function load(){
   try{
     const raw = localStorage.getItem(LS);
@@ -729,6 +759,7 @@ function load(){
   }catch(e){ console.warn('localStorage corrupto, iniciando vacío'); }
   if(!state.ventas) state.ventas = [];
   if(!state.catalogo) state.catalogo = [];
+  normalizarPrecisionVentas();
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){ toast('⚠ No se pudo guardar (almacenamiento lleno)','bad'); } }
 
@@ -740,7 +771,7 @@ function getTasa(moneda){
 function convertirDesdeUSD(montoUSD, monedaDestino){
   const m = Number(montoUSD) || 0;
   if(monedaDestino === 'USD') return round2(m);
-  return Math.round(m * getTasa(monedaDestino));
+  return Math.round(m * getTasa(monedaDestino) + 1e-6);
 }
 
 function convertirMoneda(monto, origen, destino){
@@ -772,14 +803,21 @@ function resumenArticulosTexto(v){
 
 /* ================= RENDERIZADOR MULTIMONEDA ================= */
 function renderMulti(montoUSD, opts = {}) {
-  const { clsMain = '', right = false, inline = false } = opts;
+  const { clsMain = '', right = false, inline = false, exactOrig = null, monedaOrig = null } = opts;
   const principal = state.monedaVista || 'USD';
   const orden = ['USD', 'COP', 'VES'];
   const secundarias = orden.filter(c => c !== principal);
 
-  const valPrincipal = fmtMoney(convertirDesdeUSD(montoUSD, principal), principal);
+  const getValMoneda = (c) => {
+    if(exactOrig !== null && monedaOrig === c){
+      return roundPorMoneda(exactOrig, c);
+    }
+    return convertirDesdeUSD(montoUSD, c);
+  };
+
+  const valPrincipal = fmtMoney(getValMoneda(principal), principal);
   const equivsHTML = secundarias.map(c => {
-    const val = fmtMoney(convertirDesdeUSD(montoUSD, c), c);
+    const val = fmtMoney(getValMoneda(c), c);
     return `<span>≈ ${val}</span>`;
   }).join('');
 
@@ -790,55 +828,63 @@ function renderMulti(montoUSD, opts = {}) {
     </span>`;
 }
 
-function textoMultiPlano(montoUSD) {
+function textoMultiPlano(montoUSD, exactOrig = null, monedaOrig = null) {
   const principal = state.monedaVista || 'USD';
   const secundarias = ['USD', 'COP', 'VES'].filter(c => c !== principal);
-  const pTxt = fmtMoney(convertirDesdeUSD(montoUSD, principal), principal);
-  const sTxt = secundarias.map(c => fmtMoney(convertirDesdeUSD(montoUSD, c), c)).join(' / ');
+  const getValMoneda = (c) => (exactOrig !== null && monedaOrig === c) ? roundPorMoneda(exactOrig, c) : convertirDesdeUSD(montoUSD, c);
+  const pTxt = fmtMoney(getValMoneda(principal), principal);
+  const sTxt = secundarias.map(c => fmtMoney(getValMoneda(c), c)).join(' / ');
   return `${pTxt} <span style="font-size:10px;color:#64748b;font-weight:normal">(${sTxt})</span>`;
 }
 
 /* ================= DOMINIO ================= */
 function totalAbonos(v){
-  return round2(v.movimientos.filter(m => m.tipo === 'ABONO').reduce((s,m) => s + m.montoUSD, 0));
+  return round6(v.movimientos.filter(m => m.tipo === 'ABONO').reduce((s,m) => s + m.montoUSD, 0));
 }
 function cuotasEstado(v){
   const hoy = todayISO();
   let resto = totalAbonos(v);
   const orden = [...v.cuotas].sort((a,b) => a.fechaVencimiento.localeCompare(b.fechaVencimiento) || a.nro - b.nro);
   return orden.map(c => {
-    const pagado = round2(Math.min(resto, c.montoUSD));
-    resto = round2(Math.max(0, resto - c.montoUSD));
-    const saldo = round2(Math.max(0, c.montoUSD - pagado));
-    const vencida = c.fechaVencimiento < hoy && saldo > 0.005;
+    const pagado = round6(Math.min(resto, c.montoUSD));
+    resto = round6(Math.max(0, resto - c.montoUSD));
+    const saldo = round6(Math.max(0, c.montoUSD - pagado));
+    const vencida = c.fechaVencimiento < hoy && saldo > 0.0001;
     let estado;
-    if(saldo <= 0.005) estado = 'PAGADA';
+    if(saldo <= 0.0001) estado = 'PAGADA';
     else if(vencida) estado = 'VENCIDA';
-    else if(pagado > 0.005) estado = 'PARCIAL';
+    else if(pagado > 0.0001) estado = 'PARCIAL';
     else estado = 'PENDIENTE';
-    return { ...c, pagado, saldo, estado, diasRetraso: vencida ? diffDays(c.fechaVencimiento, hoy) : 0 };
+    const exactOrig = (c.montoOriginal !== undefined && c.monedaOriginal === v.monedaOriginal) ? c.montoOriginal : null;
+    const exactSaldoOrig = (exactOrig !== null && pagado <= 0.0001) ? exactOrig : (saldo <= 0.0001 ? 0 : null);
+    return { ...c, pagado, saldo, estado, exactOrig, exactSaldoOrig, diasRetraso: vencida ? diffDays(c.fechaVencimiento, hoy) : 0 };
   });
 }
 function resumenVenta(v){
   const cuotas = cuotasEstado(v);
   const vencidas = cuotas.filter(c => c.estado === 'VENCIDA');
-  const montoVencido = round2(vencidas.reduce((s,c) => s + c.saldo, 0));
+  const montoVencido = round6(vencidas.reduce((s,c) => s + c.saldo, 0));
   const diasRetraso = vencidas.length ? Math.max(...vencidas.map(c => c.diasRetraso)) : 0;
-  const totalPagadoUSD = round2(v.pagoInicialUSD + totalAbonos(v));
-  const saldoTotal = round2(Math.max(0, v.montoTotalUSD - totalPagadoUSD));
-  const proxima = cuotas.find(c => c.saldo > 0.005) || null;
+  const abonosUSD = totalAbonos(v);
+  const totalPagadoUSD = round6(v.pagoInicialUSD + abonosUSD);
+  const saldoTotal = round6(Math.max(0, v.montoTotalUSD - totalPagadoUSD));
+  const proxima = cuotas.find(c => c.saldo > 0.0001) || null;
+
+  const exactSaldoTotalOrig = (abonosUSD <= 0.0001 && v.pagoInicialOriginal !== undefined && v.montoTotalOriginal !== undefined)
+    ? roundPorMoneda(Math.max(0, v.montoTotalOriginal - v.pagoInicialOriginal), v.monedaOriginal)
+    : (saldoTotal <= 0.0001 ? 0 : null);
 
   let estado;
-  if(saldoTotal <= 0.005) estado = 'PAGADA';
+  if(saldoTotal <= 0.0001) estado = 'PAGADA';
   else if(vencidas.length) estado = 'VENCIDA';
   else estado = 'AL DÍA';
 
-  return { cuotas, vencidas, montoVencido, diasRetraso, totalPagadoUSD, saldoTotal, proxima, estado };
+  return { cuotas, vencidas, montoVencido, diasRetraso, totalPagadoUSD, saldoTotal, exactSaldoTotalOrig, proxima, estado };
 }
 
 /* ================= RENDER: KPIs ================= */
 function renderKPIs(){
-  const totalVendidoUSD = round2(state.ventas.reduce((s,v) => s + v.montoTotalUSD, 0));
+  const totalVendidoUSD = round6(state.ventas.reduce((s,v) => s + v.montoTotalUSD, 0));
   let cobradoUSD = 0, vencidoUSD = 0, morosos = 0;
   state.ventas.forEach(v => {
     const r = resumenVenta(v);
@@ -846,8 +892,8 @@ function renderKPIs(){
     vencidoUSD += r.montoVencido;
     if(r.estado === 'VENCIDA') morosos++;
   });
-  cobradoUSD = round2(cobradoUSD); vencidoUSD = round2(vencidoUSD);
-  const porCobrarUSD = round2(Math.max(0, totalVendidoUSD - cobradoUSD));
+  cobradoUSD = round6(cobradoUSD); vencidoUSD = round6(vencidoUSD);
+  const porCobrarUSD = round6(Math.max(0, totalVendidoUSD - cobradoUSD));
   const p1 = totalVendidoUSD ? round2(cobradoUSD / totalVendidoUSD * 100) : 0;
   const p2 = totalVendidoUSD ? round2(vencidoUSD / totalVendidoUSD * 100) : 0;
   const mon = state.monedaVista;
@@ -924,7 +970,7 @@ function renderLista(){
       $('#vistaVencidos').innerHTML = `<div class="empty">🎉 No hay clientes en mora. ¡Cartera al día!</div>`;
     } else {
       items.sort((a,b) => b.r.diasRetraso - a.r.diasRetraso);
-      const totalVenc = round2(items.reduce((s,x) => s + x.r.montoVencido, 0));
+      const totalVenc = round6(items.reduce((s,x) => s + x.r.montoVencido, 0));
       $('#vistaVencidos').innerHTML = `
         <div class="panel-box">
           <div class="tbl-wrap">
@@ -984,15 +1030,15 @@ function renderLista(){
           <span class="badge ${badge}">${txtEstado}</span>
         </div>
         <div class="grid4">
-          <div><small class="g-lbl">Total (${mon})</small>${renderMulti(v.montoTotalUSD)}</div>
+          <div><small class="g-lbl">Total (${mon})</small>${renderMulti(v.montoTotalUSD, { exactOrig: v.montoTotalOriginal, monedaOrig: v.monedaOriginal })}</div>
           <div><small class="g-lbl">Abonado (${mon})</small>${renderMulti(r.totalPagadoUSD)}</div>
-          <div><small class="g-lbl">Saldo (${mon})</small><span style="color:${r.saldoTotal > 0 ? 'var(--warn)' : 'var(--ok)'}">${renderMulti(r.saldoTotal)}</span></div>
+          <div><small class="g-lbl">Saldo (${mon})</small><span style="color:${r.saldoTotal > 0.0001 ? 'var(--warn)' : 'var(--ok)'}">${renderMulti(r.saldoTotal, { exactOrig: r.exactSaldoTotalOrig, monedaOrig: v.monedaOriginal })}</span></div>
           <div><small class="g-lbl">Próx. vence</small><b style="font-size:12.5px">${r.proxima ? fmtFecha(r.proxima.fechaVencimiento) : '—'}</b></div>
         </div>
         <div class="barra"><span style="width:${pct}%"></span></div>
         <div class="card-foot">
           <button data-ver="${v.id}">Ver detalle</button>
-          <button class="primary" data-abonar="${v.id}" ${r.saldoTotal <= 0.005 ? 'disabled' : ''}>+ Abonar</button>
+          <button class="primary" data-abonar="${v.id}" ${r.saldoTotal <= 0.0001 ? 'disabled' : ''}>+ Abonar</button>
         </div>
       </article>`;
   }).join('');
@@ -1018,9 +1064,9 @@ function cobranzaData(){
   }));
   let acum = 0;
   return Object.keys(map).sort().map(k => {
-    const ini = round2(map[k].inicial), cuo = round2(map[k].cuotas);
-    const total = round2(ini + cuo);
-    acum = round2(acum + total);
+    const ini = round6(map[k].inicial), cuo = round6(map[k].cuotas);
+    const total = round6(ini + cuo);
+    acum = round6(acum + total);
     return { key: k, label: mesLabel(k), inicial: ini, cuotas: cuo, total, acumulado: acum };
   });
 }
@@ -1031,7 +1077,7 @@ function renderCobranza(){
     $('#cobTabla').innerHTML = `<div class="empty">📅 No hay movimientos en este rango de fechas.</div>`;
     return;
   }
-  const max = Math.max(...data.map(d => d.total), 1);
+  const max = Math.max(...data.map(d => d.total), 0.01);
   const gran = data[data.length - 1].acumulado;
   const mon = state.monedaVista;
 
@@ -1089,12 +1135,12 @@ function renderCatalogoModal(){
     return;
   }
   cont.innerHTML = state.catalogo.map(item => {
-    const montoUSD = round2(item.precio / getTasa(item.moneda));
+    const montoUSD = round6(item.precio / getTasa(item.moneda));
     return `
       <div class="cat-item">
         <div class="cat-item-info">
           <b>${esc(item.nombre)}</b>
-          <small>Precio unitario: <span style="color:var(--accent);font-weight:700">${fmtMoney(item.precio, item.moneda)}</span> · ${textoMultiPlano(montoUSD)}</small>
+          <small>Precio unitario: <span style="color:var(--accent);font-weight:700">${fmtMoney(item.precio, item.moneda)}</span> · ${textoMultiPlano(montoUSD, item.precio, item.moneda)}</small>
         </div>
         <div class="cat-item-actions">
           <button type="button" data-cat-edit="${item.id}" title="Editar">✏️</button>
@@ -1211,9 +1257,9 @@ function exportarCSV(){
     const det = vItems.map(it => `${it.cantidad}x ${it.nombre} (${fmtMoney(it.precioUnit, v.monedaOriginal)} c/u = ${fmtMoney(it.subtotal, v.monedaOriginal)})`).join(' | ');
     rows.push([
       `"${v.cliente}"`, `"${det}"`, v.fechaVenta,
-      v.montoTotalUSD, convertirDesdeUSD(v.montoTotalUSD, 'COP'), convertirDesdeUSD(v.montoTotalUSD, 'VES'),
-      r.totalPagadoUSD, convertirDesdeUSD(r.totalPagadoUSD, 'COP'), convertirDesdeUSD(r.totalPagadoUSD, 'VES'),
-      r.saldoTotal, convertirDesdeUSD(r.saldoTotal, 'COP'), convertirDesdeUSD(r.saldoTotal, 'VES'),
+      round2(v.montoTotalUSD), v.monedaOriginal === 'COP' ? v.montoTotalOriginal : convertirDesdeUSD(v.montoTotalUSD, 'COP'), v.monedaOriginal === 'VES' ? v.montoTotalOriginal : convertirDesdeUSD(v.montoTotalUSD, 'VES'),
+      round2(r.totalPagadoUSD), convertirDesdeUSD(r.totalPagadoUSD, 'COP'), convertirDesdeUSD(r.totalPagadoUSD, 'VES'),
+      round2(r.saldoTotal), (r.exactSaldoTotalOrig !== null && v.monedaOriginal === 'COP') ? r.exactSaldoTotalOrig : convertirDesdeUSD(r.saldoTotal, 'COP'), (r.exactSaldoTotalOrig !== null && v.monedaOriginal === 'VES') ? r.exactSaldoTotalOrig : convertirDesdeUSD(r.saldoTotal, 'VES'),
       r.estado, v.monedaOriginal
     ]);
   });
@@ -1231,7 +1277,7 @@ function exportarCSV(){
 
 function generarReportePDF() {
   const win = window.open('', '_blank');
-  const totalVendido = round2(state.ventas.reduce((s,v) => s + v.montoTotalUSD, 0));
+  const totalVendido = round6(state.ventas.reduce((s,v) => s + v.montoTotalUSD, 0));
   let cobrado = 0, vencido = 0;
   state.ventas.forEach(v => {
     const r = resumenVenta(v);
@@ -1284,9 +1330,9 @@ function generarReportePDF() {
               <td>${v.cliente}</td>
               <td>${detArt}</td>
               <td>${fmtFecha(v.fechaVenta)}</td>
-              <td class="num">${textoMultiPlano(v.montoTotalUSD)}</td>
+              <td class="num">${textoMultiPlano(v.montoTotalUSD, v.montoTotalOriginal, v.monedaOriginal)}</td>
               <td class="num">${textoMultiPlano(r.totalPagadoUSD)}</td>
-              <td class="num"><b>${textoMultiPlano(r.saldoTotal)}</b></td>
+              <td class="num"><b>${textoMultiPlano(r.saldoTotal, r.exactSaldoTotalOrig, v.monedaOriginal)}</b></td>
               <td style="color:${r.estado === 'VENCIDA' ? '#dc2626' : r.estado === 'PAGADA' ? '#059669' : '#333'};font-weight:bold">${r.estado}</td>
             </tr>`;
           }).join('')}
@@ -1326,6 +1372,7 @@ function restaurarRespaldo(e) {
         if(!state.monedaVista) state.monedaVista = 'USD';
         if(!state.tasas) state.tasas = { VES: 40.00, COP: 4000.00 };
         if(!Array.isArray(state.catalogo)) state.catalogo = [];
+        normalizarPrecisionVentas();
         save();
         $('#selMonedaVista').value = state.monedaVista;
         aplicarTema();
@@ -1378,7 +1425,7 @@ function imprimirRecordatorio(){
         <div><b>Fecha de Venta:</b> ${fmtFecha(v.fechaVenta)}</div>
         <div><b>Estado:</b> ${r.estado}</div>
         <div><b>Moneda de Pacto:</b> ${v.monedaOriginal}</div>
-        <div><b>Total Venta:</b> ${textoMultiPlano(v.montoTotalUSD)}</div>
+        <div><b>Total Venta:</b> ${textoMultiPlano(v.montoTotalUSD, v.montoTotalOriginal, v.monedaOriginal)}</div>
         <div><b>Abonos Registrados:</b> ${textoMultiPlano(r.totalPagadoUSD)}</div>
       </div>
 
@@ -1402,15 +1449,15 @@ function imprimirRecordatorio(){
           ${r.cuotas.map(c => `<tr>
             <td>${c.nro}</td>
             <td>${fmtFecha(c.fechaVencimiento)}</td>
-            <td class="num">${textoMultiPlano(c.montoUSD)}</td>
+            <td class="num">${textoMultiPlano(c.montoUSD, c.exactOrig, v.monedaOriginal)}</td>
             <td class="num">${textoMultiPlano(c.pagado)}</td>
-            <td class="num">${textoMultiPlano(c.saldo)}</td>
+            <td class="num">${textoMultiPlano(c.saldo, c.exactSaldoOrig, v.monedaOriginal)}</td>
             <td class="${c.estado === 'VENCIDA' ? 'mora' : ''}">${c.estado}</td>
           </tr>`).join('')}
         </tbody>
       </table>
       <div class="total-box">
-        Saldo Pendiente Total (${mon}): <b>${textoMultiPlano(r.saldoTotal)}</b>
+        Saldo Pendiente Total (${mon}): <b>${textoMultiPlano(r.saldoTotal, r.exactSaldoTotalOrig, v.monedaOriginal)}</b>
       </div>
       <div class="footer">
         <p>Gracias por su preferencia.</p>
@@ -1441,13 +1488,13 @@ function getTotalVentaOriginal() {
 function getVentaTotalUSD() {
   const totalOrig = getTotalVentaOriginal();
   const moneda = $('#fMoneda').value;
-  return round2(totalOrig / getTasa(moneda));
+  return round6(totalOrig / getTasa(moneda));
 }
 
 function getMontoUSD(selMonto, selMoneda) {
   const monto = num($(selMonto).value);
   const moneda = $(selMoneda).value;
-  return round2(monto / getTasa(moneda));
+  return round6(monto / getTasa(moneda));
 }
 
 function getInicialEnMonedaVenta() {
@@ -1503,7 +1550,9 @@ function actualizarHints() {
   $('#valTotalVenta').textContent = fmtMoney(totalOrig, moneda);
 
   if (uMonto > 0) {
-    $('#eqTotalVenta').textContent = `Equivalencias: $${uMonto.toFixed(2)} USD · ${fmtMoney(convertirDesdeUSD(uMonto, 'COP'), 'COP')} · ${fmtMoney(convertirDesdeUSD(uMonto, 'VES'), 'VES')}`;
+    const valCOP = moneda === 'COP' ? totalOrig : convertirDesdeUSD(uMonto, 'COP');
+    const valVES = moneda === 'VES' ? totalOrig : convertirDesdeUSD(uMonto, 'VES');
+    $('#eqTotalVenta').textContent = `Equivalencias: $${uMonto.toFixed(2)} USD · ${fmtMoney(valCOP, 'COP')} · ${fmtMoney(valVES, 'VES')}`;
   } else {
     $('#eqTotalVenta').textContent = 'Agrega artículos, cantidades y precios unitarios';
   }
@@ -1684,12 +1733,12 @@ function guardarVenta(){
 
   const montoOrig = getTotalVentaOriginal();
   const tasaVenta = getTasa(monedaOrig);
-  const montoUSD = round2(montoOrig / tasaVenta);
+  const montoUSD = round6(montoOrig / tasaVenta);
 
   const inicialRaw = round2(num($('#fInicial').value));
   const monedaIni = $('#fMonedaInicial').value;
   const tasaIni = getTasa(monedaIni);
-  const inicialUSD = round2(inicialRaw / tasaIni);
+  const inicialUSD = round6(inicialRaw / tasaIni);
   const inicialEnMonedaVenta = getInicialEnMonedaVenta();
 
   const fechaVenta = $('#fFecha').value || todayISO();
@@ -1705,13 +1754,13 @@ function guardarVenta(){
     return toast('❌ Inicial + cuotas no coincide con el total de la venta. Ajusta los montos.', 'bad');
   }
 
-  const saldoUSD = round2(Math.max(0, montoUSD - inicialUSD));
+  const saldoUSD = round6(Math.max(0, montoUSD - inicialUSD));
   let acumUSD = 0;
   const cuotasFinales = cuotasDraft.map((c, i) => {
     const esUltima = i === cuotasDraft.length - 1;
     const mOrig = roundPorMoneda(c.montoOrig, monedaOrig);
-    const mUSD = esUltima ? round2(Math.max(0, saldoUSD - acumUSD)) : round2(mOrig / tasaVenta);
-    acumUSD = round2(acumUSD + mUSD);
+    const mUSD = esUltima ? round6(Math.max(0, saldoUSD - acumUSD)) : round6(mOrig / tasaVenta);
+    acumUSD = round6(acumUSD + mUSD);
     return {
       id: c.id || uid(),
       nro: i + 1,
@@ -1729,9 +1778,9 @@ function guardarVenta(){
   if(editandoId){
     const v = state.ventas.find(x => x.id === editandoId);
     const abonado = totalAbonos(v);
-    const nuevoSaldo = round2(montoUSD - inicialUSD);
-    if(abonado > nuevoSaldo + 0.01){
-      return toast(`❌ Los abonos registrados ($${abonado}) superan el nuevo saldo ($${nuevoSaldo})`, 'bad');
+    const nuevoSaldo = round6(montoUSD - inicialUSD);
+    if(abonado > nuevoSaldo + 0.001){
+      return toast(`❌ Los abonos registrados ($${abonado.toFixed(2)}) superan el nuevo saldo ($${nuevoSaldo.toFixed(2)})`, 'bad');
     }
     v.cliente = cliente;
     v.articulo = articuloResumen;
@@ -1805,15 +1854,15 @@ function abrirDetalle(id){
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
         <div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Vendido el ${fmtFecha(v.fechaVenta)}</div>
-          <div>${renderMulti(v.montoTotalUSD, { inline: true })}</div>
+          <div>${renderMulti(v.montoTotalUSD, { inline: true, exactOrig: v.montoTotalOriginal, monedaOrig: v.monedaOriginal })}</div>
           ${infoOrig}
         </div>
         <span class="badge ${badge}">${r.estado}</span>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px;border-top:1px solid var(--border);padding-top:15px">
-        <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">PAGO INICIAL (${mon})</small>${renderMulti(v.pagoInicialUSD)}</div>
+        <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">PAGO INICIAL (${mon})</small>${renderMulti(v.pagoInicialUSD, { exactOrig: v.pagoInicialOriginal, monedaOrig: v.monedaOriginal })}</div>
         <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">ABONOS (${mon})</small>${renderMulti(totalAbonos(v))}</div>
-        <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">SALDO (${mon})</small><span style="color:${r.saldoTotal>0?'var(--warn)':'var(--ok)'}">${renderMulti(r.saldoTotal)}</span></div>
+        <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">SALDO (${mon})</small><span style="color:${r.saldoTotal>0.0001?'var(--warn)':'var(--ok)'}">${renderMulti(r.saldoTotal, { exactOrig: r.exactSaldoTotalOrig, monedaOrig: v.monedaOriginal })}</span></div>
       </div>
       ${r.diasRetraso > 0 ? `<div style="margin-top:11px;font-size:12px;color:var(--danger)">⛳ ${r.diasRetraso} día(s) de retraso sobre la cuota más antigua</div>` : ''}
     </div>
@@ -1848,9 +1897,9 @@ function abrirDetalle(id){
             <tr style="cursor:default">
               <td style="color:var(--muted)">${c.nro}</td>
               <td>${fmtFecha(c.fechaVencimiento)}</td>
-              <td class="num">${renderMulti(c.montoUSD, { right: true })}</td>
+              <td class="num">${renderMulti(c.montoUSD, { right: true, exactOrig: c.exactOrig, monedaOrig: v.monedaOriginal })}</td>
               <td class="num">${renderMulti(c.pagado, { clsMain: 'ok', right: true })}</td>
-              <td class="num">${renderMulti(c.saldo, { right: true })}</td>
+              <td class="num">${renderMulti(c.saldo, { right: true, exactOrig: c.exactSaldoOrig, monedaOrig: v.monedaOriginal })}</td>
               <td><span class="badge ${cuotaBadge(c.estado)}">${c.estado}</span></td>
             </tr>`).join('')}
         </tbody>
@@ -1865,12 +1914,12 @@ function abrirDetalle(id){
             <span class="tipo">${m.tipo === 'INICIAL' ? 'Pago inicial' : 'Abono'}</span> · ${fmtFecha(m.fecha)}
             ${m.monedaOriginal !== 'USD' ? `<br><span style="font-size:10.5px;color:var(--muted)">Pagado: ${fmtMoney(m.montoOriginal, m.monedaOriginal)} (Tasa: ${m.tasaAplicada.toFixed(2)})</span>` : ''}
           </span>
-          ${renderMulti(m.montoUSD, { clsMain: 'ok', right: true })}
+          ${renderMulti(m.montoUSD, { clsMain: 'ok', right: true, exactOrig: m.montoOriginal, monedaOrig: m.monedaOriginal })}
         </li>`).join('')}
     </ul>` : `<div class="empty-mini">Sin pagos registrados.</div>`}
   `;
 
-  $('#btnAbonarDesdeDetalle').disabled = r.saldoTotal <= 0.005;
+  $('#btnAbonarDesdeDetalle').disabled = r.saldoTotal <= 0.0001;
   abrirModal('modalDetalle');
 }
 
@@ -1895,7 +1944,7 @@ function abrirAbono(id){
       <div><b>${esc(v.cliente)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(resumenArticulosTexto(v))}</div></div>
       <div style="text-align:right">
         <small style="color:var(--muted);font-size:10.5px;display:block">SALDO PENDIENTE</small>
-        <span style="color:var(--warn)">${renderMulti(r.saldoTotal, { right: true })}</span>
+        <span style="color:var(--warn)">${renderMulti(r.saldoTotal, { right: true, exactOrig: r.exactSaldoTotalOrig, monedaOrig: v.monedaOriginal })}</span>
       </div>
     </div>`;
   
@@ -1922,11 +1971,11 @@ function renderPreviewAbono(){
   let resto = montoUSD;
   const filas = [];
   for(const c of r.cuotas){
-    if(resto <= 0.005) break;
-    if(c.saldo <= 0.005) continue;
-    const aplica = round2(Math.min(resto, c.saldo));
-    resto = round2(resto - aplica);
-    filas.push({ c, aplica, nuevoSaldo: round2(c.saldo - aplica) });
+    if(resto <= 0.0001) break;
+    if(c.saldo <= 0.0001) continue;
+    const aplica = round6(Math.min(resto, c.saldo));
+    resto = round6(resto - aplica);
+    filas.push({ c, aplica, nuevoSaldo: round6(c.saldo - aplica) });
   }
 
   box.innerHTML = `
@@ -1938,8 +1987,8 @@ function renderPreviewAbono(){
           <span class="tipo"> → queda ${fmtMoney(convertirDesdeUSD(f.nuevoSaldo, mon), mon)}</span></span>
         </li>
       </div>`).join('')}
-    ${resto > 0.005 ? `<div class="indicador bad" style="font-size:12px">⚠ Excede el saldo pendiente. Máximo aplicable: ${fmtMoney(convertirDesdeUSD(round2(montoUSD - resto), mon), mon)}</div>` : ''}
-    ${montoUSD > r.saldoTotal + 0.01 ? `<div class="indicador bad" style="font-size:12px">⚠ El abono supera el saldo total (${fmtMoney(convertirDesdeUSD(r.saldoTotal, mon), mon)})</div>` : ''}
+    ${resto > 0.001 ? `<div class="indicador bad" style="font-size:12px">⚠ Excede el saldo pendiente. Máximo aplicable: ${fmtMoney(convertirDesdeUSD(round6(montoUSD - resto), mon), mon)}</div>` : ''}
+    ${montoUSD > r.saldoTotal + 0.001 ? `<div class="indicador bad" style="font-size:12px">⚠ El abono supera el saldo total (${fmtMoney(convertirDesdeUSD(r.saldoTotal, mon), mon)})</div>` : ''}
   `;
 }
 
@@ -1950,13 +1999,13 @@ function guardarAbono(){
   const montoOrig = round2(num($('#aMonto').value));
   const monedaOrig = $('#aMoneda').value;
   const tasa = getTasa(monedaOrig);
-  const montoUSD = round2(montoOrig / tasa);
+  const montoUSD = round6(montoOrig / tasa);
   
   const fecha = $('#aFecha').value || todayISO();
   const r = resumenVenta(v);
 
   if(montoUSD <= 0) return toast('⚠ El monto debe ser mayor a 0', 'bad');
-  if(montoUSD > r.saldoTotal + 0.01) return toast(`⚠ El abono supera el saldo pendiente (${fmtMoney(r.saldoTotal)} USD)`, 'bad');
+  if(montoUSD > r.saldoTotal + 0.001) return toast(`⚠ El abono supera el saldo pendiente (${fmtMoney(r.saldoTotal)} USD)`, 'bad');
 
   v.movimientos.push({ 
     id: uid(), 
@@ -1974,7 +2023,7 @@ function guardarAbono(){
   cerrarModal('modalAbono');
   render();
 
-  if(nuevo.saldoTotal <= 0.005) toast('🎉 ¡Venta pagada en su totalidad!', 'ok');
+  if(nuevo.saldoTotal <= 0.0001) toast('🎉 ¡Venta pagada en su totalidad!', 'ok');
   else toast(`✅ Abono registrado: ${fmtMoney(montoOrig, monedaOrig)} (≈ ${fmtMoney(montoUSD)})`, 'ok');
 }
 
