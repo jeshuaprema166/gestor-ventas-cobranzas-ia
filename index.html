@@ -60,7 +60,7 @@ input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid va
 input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
 label{display:block;font-size:12px;color:var(--muted);font-weight:600}
 label input,label select{margin-top:5px}
-.currency-hint{font-size:10.5px;color:var(--accent);margin-top:4px;display:block;font-weight:normal}
+.currency-hint{font-size:11px;color:var(--accent);margin-top:5px;display:block;font-weight:600}
 
 /* ---------- MULTIMONEDA DISPLAY ---------- */
 .mm-wrap{display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -103,7 +103,7 @@ label input,label select{margin-top:5px}
 .card.mora::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--danger)}
 .card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:13px}
 .card-head h3{margin:0;font-size:15px;letter-spacing:-.2px}
-.card-head p{margin:3px 0 0;font-size:11.5px;color:var(--muted)}
+.card-head p{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.4}
 .badge{font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.5px;white-space:nowrap}
 .b-vencida{background:rgba(248,113,113,.16);color:var(--danger);border:1px solid rgba(248,113,113,.35)}
 .b-pagada{background:rgba(52,211,153,.15);color:var(--ok);border:1px solid rgba(52,211,153,.35)}
@@ -140,7 +140,7 @@ label input,label select{margin-top:5px}
 .filtros-cob label{flex:1;min-width:140px}
 
 /* ---------- CATÁLOGO RÁPIDO ---------- */
-.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;margin-bottom:10px}
 .cat-chip{
   display:inline-flex;align-items:center;gap:6px;
   background:var(--panel2);border:1px solid rgba(34,211,238,.35);
@@ -157,22 +157,112 @@ label input,label select{margin-top:5px}
 .cat-item-actions{display:flex;gap:6px;align-items:center}
 .cat-item-actions button{padding:5px 9px;font-size:12px}
 
+/* ---------- RENGLONES DE VENTA MULTI-ARTÍCULO ---------- */
+.items-box{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:12px;
+  margin-bottom:14px;
+}
+.items-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  margin-bottom:8px;
+}
+.items-head-title{font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
+.items-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.items-list{display:flex;flex-direction:column;gap:8px}
+.item-row{
+  display:grid;
+  grid-template-columns:24px 1fr 78px 115px 115px 34px;
+  gap:7px;
+  align-items:center;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:7px 9px;
+}
+.item-idx{font-size:11.5px;font-weight:800;color:var(--accent);text-align:center}
+.item-row input{padding:7px 9px;font-size:13px}
+.item-sub{
+  text-align:right;
+  font-size:12.5px;
+  font-weight:800;
+  color:var(--ok);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.btn-del-item{
+  padding:6px 0;
+  width:32px;
+  height:32px;
+  display:grid;
+  place-items:center;
+  font-size:13px;
+}
+.item-cols-hdr{
+  display:grid;
+  grid-template-columns:24px 1fr 78px 115px 115px 34px;
+  gap:7px;
+  padding:0 9px 4px;
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+/* ---------- RESUMEN TOTAL VENTA EN MODAL ---------- */
+.venta-total-box{
+  background:var(--panel2);
+  border:1px solid rgba(34,211,238,.35);
+  border-radius:12px;
+  padding:11px 14px;
+  margin-bottom:14px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.venta-total-box .lbl{font-size:11.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.venta-total-box .val{font-size:17px;font-weight:800;color:var(--ok)}
+.venta-total-box .sub-eq{font-size:11.5px;color:var(--accent);width:100%}
+
 /* ---------- MODALES ---------- */
-.modal{position:fixed;inset:0;background:rgba(3,7,15,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px;z-index:60}
-.modal.open{display:grid}
-.modal-box{background:var(--panel);border:1px solid var(--border);border-radius:18px;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .2s ease}
-.modal-box.wide{max-width:760px}
+.modal{
+  position:fixed;inset:0;
+  background:rgba(3,7,15,.72);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;
+  padding:12px 12px 24px;z-index:60;
+}
+.modal.open{display:flex}
+.modal-box{
+  background:var(--panel);border:1px solid var(--border);border-radius:18px;
+  width:100%;max-width:540px;
+  max-height:88dvh;
+  display:flex;flex-direction:column;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .2s ease;
+  overflow:hidden;
+}
+.modal-box.wide{max-width:820px}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:17px 20px;border-bottom:1px solid var(--border)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
 .modal-head h2{margin:0;font-size:16px}
 .x{background:transparent;border:none;font-size:17px;padding:4px 8px;color:var(--muted)}
-.modal-body{padding:20px;overflow:auto;flex:1}
-.modal-foot{display:flex;gap:10px;justify-content:flex-end;padding:15px 20px;border-top:1px solid var(--border);flex-wrap:wrap}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:20px}
-.form-grid-3{display:grid;grid-template-columns:2fr 1fr;gap:10px}
-.cuotas-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.cuotas-head h3{margin:0;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
-.cuotas-list{max-height:250px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.modal-body{padding:16px 18px 22px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.modal-foot{
+  display:flex;gap:10px;justify-content:flex-end;
+  padding:13px 18px;border-top:1px solid var(--border);
+  flex-wrap:wrap;flex-shrink:0;background:var(--panel);
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.form-grid-3{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:5px}
+.cuotas-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;margin-top:6px}
+.cuotas-head h3{margin:0;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.cuotas-list{display:flex;flex-direction:column;gap:8px;padding-right:2px}
 .cuota-row{display:grid;grid-template-columns:34px 1fr 90px 104px;gap:9px;align-items:end;background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:9px 11px}
 .cuota-nro{font-size:12px;font-weight:800;color:var(--accent);align-self:center}
 .cuota-row label{font-size:10px}
@@ -181,7 +271,7 @@ label input,label select{margin-top:5px}
 .indicador{margin-top:13px;font-size:13px;font-weight:700}
 .indicador.ok{color:var(--ok)}
 .indicador.bad{color:var(--danger)}
-.detalle-mini{font-size:11px;color:var(--muted);margin-top:4px}
+.detalle-mini{font-size:11.5px;color:var(--muted);margin-top:4px;padding-bottom:6px}
 .info-box{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:13px;margin-bottom:16px;font-size:13px}
 .movs{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
 .movs li{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;padding:9px 12px;background:var(--panel2);border-radius:9px;border:1px solid var(--border)}
@@ -207,13 +297,30 @@ label input,label select{margin-top:5px}
 .footer-app strong.title{color:var(--warn);font-size:13px;letter-spacing:.3px;font-weight:700}
 .footer-app a{color:var(--accent);text-decoration:none}
 
-@media(max-width:640px){
+@media(max-width:680px){
   .form-grid{grid-template-columns:1fr}
   .cat-form{grid-template-columns:1fr}
+  .item-cols-hdr{display:none}
+  .item-row{
+    grid-template-columns:22px 1fr 32px;
+    grid-template-areas:
+      "idx art del"
+      ". cant unit"
+      ". sub sub";
+    gap:6px;
+  }
+  .item-idx{grid-area:idx}
+  .item-art{grid-area:art}
+  .btn-del-item{grid-area:del}
+  .item-cant{grid-area:cant}
+  .item-unit{grid-area:unit}
+  .item-sub{grid-area:sub;text-align:right;padding-top:2px;border-top:1px dashed var(--border)}
   .cuota-row{grid-template-columns:28px 1fr 1fr;grid-template-areas:"n m d" ". f f"}
   .cuota-nro{grid-area:n}.cuota-row label:nth-of-type(1){grid-area:m}
   .cuota-row label:nth-of-type(2){grid-area:d}.cuota-fecha{grid-area:f;text-align:left;margin-top:4px}
   .topbar{gap:10px}.brand h1{font-size:20px}.sub{font-size:12.5px}
+  .modal{padding:8px 8px 18px}
+  .modal-box{max-height:86dvh}
 }
 </style>
 </head>
@@ -299,30 +406,44 @@ label input,label select{margin-top:5px}
     <div class="modal-body">
       <div class="form-grid">
         <label>Cliente<input id="fCliente" placeholder="Nombre del cliente"></label>
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <label for="fArticulo" style="margin:0">Artículo</label>
-            <button type="button" id="btnAbrirCatDesdeVenta" class="ghost" style="padding:2px 8px;font-size:11px;color:var(--accent);border-color:rgba(34,211,238,.35)">📦 Gestionar catálogo</button>
+        <label>Moneda de esta venta
+          <select id="fMoneda">
+            <option value="USD">🇺🇸 USD $</option>
+            <option value="VES">🇻🇪 VES Bs.</option>
+            <option value="COP">🇨🇴 COP $</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- BLOQUE MULTI-ARTÍCULO / RENGLONES -->
+      <div class="items-box">
+        <div class="items-head">
+          <span class="items-head-title">🛒 Artículos de la Venta (<span id="lblCountRenglones">1</span>)</span>
+          <div class="items-actions">
+            <button type="button" id="btnAbrirCatDesdeVenta" class="ghost" style="padding:4px 9px;font-size:11.5px;color:var(--accent);border-color:rgba(34,211,238,.35)">📦 Catálogo</button>
+            <button type="button" id="btnAgregarRenglon" style="padding:5px 10px;font-size:12px;border-color:rgba(52,211,153,.45);color:var(--ok)">+ Agregar artículo</button>
           </div>
-          <input id="fArticulo" placeholder="Artículo comprado o selecciona abajo…" style="margin-top:5px">
-          <div id="catChipsVenta" class="cat-chips"></div>
         </div>
+        <div id="catChipsVenta" class="cat-chips"></div>
+        <div class="item-cols-hdr">
+          <span>#</span>
+          <span>Descripción del Artículo</span>
+          <span>Cant.</span>
+          <span>Precio Unit.</span>
+          <span style="text-align:right">Total Renglón</span>
+          <span></span>
+        </div>
+        <div id="listaItemsDraft" class="items-list"></div>
+      </div>
+
+      <!-- CAJA DESTACADA DEL TOTAL GENERAL DE LA VENTA -->
+      <div class="venta-total-box" id="boxTotalVenta">
+        <span class="lbl">Total General de la Venta (<span id="lblCalcDetalle">0 unds</span>)</span>
+        <span class="val" id="valTotalVenta">$0.00</span>
+        <span class="sub-eq" id="eqTotalVenta">Agrega artículos, cantidades y precios unitarios</span>
       </div>
       
       <div class="form-grid">
-        <div>
-          <label>Monto total</label>
-          <div class="form-grid-3">
-            <input id="fMonto" type="number" step="0.01" min="0" placeholder="0.00">
-            <select id="fMoneda">
-              <option value="USD">USD $</option>
-              <option value="VES">VES Bs.</option>
-              <option value="COP">COP $</option>
-            </select>
-          </div>
-          <span class="currency-hint" id="hintMonto"></span>
-        </div>
-        
         <div>
           <label>Pago inicial</label>
           <div class="form-grid-3">
@@ -335,10 +456,10 @@ label input,label select{margin-top:5px}
           </div>
           <span class="currency-hint" id="hintInicial"></span>
         </div>
+        <label>Fecha de venta<input id="fFecha" type="date"></label>
       </div>
 
       <div class="form-grid">
-        <label>Fecha de venta<input id="fFecha" type="date"></label>
         <label>N° de cuotas<input id="fNCuotas" type="number" min="1" max="60" value="3"></label>
         <label>Periodicidad
           <select id="fPeriodo">
@@ -350,17 +471,18 @@ label input,label select{margin-top:5px}
         </label>
         <label id="wrapCustom" hidden>Días entre cuotas<input id="fPeriodoCustom" type="number" min="1" value="30"></label>
       </div>
+
       <div class="cuotas-head">
         <h3>Cuotas (Base contable en USD)</h3>
-        <button id="btnGenerar" class="ghost">⚙️ Generar / Regenerar</button>
+        <button type="button" id="btnGenerar" class="ghost">⚙️ Generar / Regenerar</button>
       </div>
       <div id="listaCuotasDraft" class="cuotas-list"></div>
       <div class="indicador bad" id="indicadorMontos">❌ ajustar montos</div>
       <div class="detalle-mini" id="detalleMontos"></div>
     </div>
     <div class="modal-foot">
-      <button data-close="modalVenta">Cancelar</button>
-      <button class="primary" id="btnGuardarVenta">Guardar venta</button>
+      <button type="button" data-close="modalVenta">Cancelar</button>
+      <button type="button" class="primary" id="btnGuardarVenta">Guardar venta</button>
     </div>
   </div>
 </div>
@@ -374,11 +496,11 @@ label input,label select{margin-top:5px}
     </div>
     <div class="modal-body">
       <p style="font-size:12.5px; color:var(--muted); margin-top:0; margin-bottom:14px;">
-        Guarda tus artículos frecuentes con su precio base en <b>USD, COP o Bs.</b> Al registrar una venta, podrás seleccionarlos con un clic y se cargará automáticamente su nombre, moneda y precio.
+        Guarda tus artículos frecuentes con su precio unitario base en <b>USD, COP o Bs.</b> Al registrar una venta, podrás añadir varios artículos distintos con un clic y ajustar la cantidad de cada uno.
       </p>
       <div class="cat-form">
-        <label>Nombre del artículo<input id="catNombre" placeholder="Ej: Caucho 185/65 R15"></label>
-        <label>Precio<input id="catPrecio" type="number" step="0.01" min="0" placeholder="0.00"></label>
+        <label>Nombre del artículo<input id="catNombre" placeholder="Ej: Franelas"></label>
+        <label>Precio unitario<input id="catPrecio" type="number" step="0.01" min="0" placeholder="0.00"></label>
         <label>Moneda
           <select id="catMoneda">
             <option value="USD">USD $</option>
@@ -514,13 +636,13 @@ label input,label select{margin-top:5px}
       </ul>
       
       <h3>2. Mini-Catálogo / Inventario Rápido (📦 Catálogo)</h3>
-      <p>Desde el botón <strong>📦 Catálogo</strong> puedes registrar tus artículos más vendidos junto con su precio habitual en <strong>USD, COP o Bs.</strong> Cuando pulses <strong>+ Nueva Venta</strong>, aparecerán botones rápidos debajo del campo Artículo: con un solo clic se rellenará el nombre, la moneda y el monto total, evitando escribir lo mismo repetidamente.</p>
+      <p>Desde el botón <strong>📦 Catálogo</strong> puedes registrar tus artículos más vendidos junto con su precio unitario habitual en <strong>USD, COP o Bs.</strong> Cuando pulses <strong>+ Nueva Venta</strong>, aparecerán botones rápidos encima de la lista de artículos: con cada clic agregarás ese producto a la venta (convirtiendo su precio automáticamente si tiene otra moneda) y solo tendrás que ajustar las unidades.</p>
 
-      <h3>3. Registrar una Venta (+ Nueva Venta)</h3>
+      <h3>3. Registrar una Venta Multi-Artículo (+ Nueva Venta)</h3>
       <ul>
-        <li>Ingresa el nombre del cliente y el artículo (o selecciónalo del catálogo rápido).</li>
-        <li>Coloca el <strong>Monto Total</strong> y el <strong>Pago Inicial</strong> en USD, Bs. o COP; la app mostrará el equivalente debajo.</li>
-        <li>Define el número de cuotas y su periodicidad (semanal, quincenal, mensual o personalizada).</li>
+        <li>Ingresa el nombre del cliente y elige la moneda de la operación.</li>
+        <li>Usa <strong>+ Agregar artículo</strong> (o los botones rápidos del catálogo) para incluir todos los renglones que lleve el cliente (ejemplo: <em>2 Franelas, 3 Trajes de baño y 4 Bisutería</em>). Cada renglón calcula su propio subtotal y la suma alimenta el <strong>Total General de la Venta</strong>.</li>
+        <li>Coloca el <strong>Pago Inicial</strong> (si aplica), el número de cuotas y su periodicidad.</li>
         <li>Verifica que el indicador muestre <strong>✅ montos ajustados</strong> antes de guardar.</li>
       </ul>
 
@@ -536,7 +658,7 @@ label input,label select{margin-top:5px}
       <h3>6. Reportes y Respaldo en la Nube (☁️ Archivo JSON)</h3>
       <ul>
         <li><strong>📄 PDF:</strong> Genera un reporte ejecutivo completo en tu moneda de visualización seleccionada para imprimir o guardar.</li>
-        <li><strong>📥 CSV:</strong> Descarga una hoja de cálculo compatible con Excel con los montos en las tres monedas.</li>
+        <li><strong>📥 CSV:</strong> Descarga una hoja de cálculo compatible con Excel con los montos en las tres monedas y el detalle de artículos.</li>
         <li><strong>☁️ Respaldo (¿Qué es el archivo JSON y cómo usarlo?):</strong>
           <div class="manual-box">
             Como esta aplicación funciona de forma privada y sin internet directamente en la memoria de tu navegador, el botón <strong>⬇️ Descargar Copia de Seguridad (JSON)</strong> genera un archivo ligero que contiene toda tu base de datos intacta (clientes, ventas, catálogo, abonos y tasas).<br><br>
@@ -618,6 +740,33 @@ function convertirDesdeUSD(montoUSD, monedaDestino){
   const m = Number(montoUSD) || 0;
   if(monedaDestino === 'USD') return round2(m);
   return Math.round(m * getTasa(monedaDestino));
+}
+
+function convertirMoneda(monto, origen, destino){
+  if(origen === destino) return (destino === 'COP' || destino === 'VES') ? Math.round(monto) : round2(monto);
+  const usd = monto / getTasa(origen);
+  return convertirDesdeUSD(usd, destino);
+}
+
+/* ================= HELPER RENGLONES DE VENTA ================= */
+function getVentaItems(v){
+  if(Array.isArray(v.items) && v.items.length){
+    return v.items.map(it => {
+      const cant = Math.max(1, parseInt(it.cantidad) || 1);
+      const pUnit = Number(it.precioUnit) || 0;
+      const sub = (v.monedaOriginal === 'COP' || v.monedaOriginal === 'VES') ? Math.round(cant * pUnit) : round2(cant * pUnit);
+      return { nombre: it.nombre || v.articulo || 'Artículo', cantidad: cant, precioUnit: pUnit, subtotal: sub };
+    });
+  }
+  const cant = Math.max(1, parseInt(v.cantidad) || 1);
+  const sub = Number(v.montoTotalOriginal) || 0;
+  const pUnit = v.precioUnitOriginal !== undefined ? Number(v.precioUnitOriginal) : round2(sub / cant);
+  return [{ nombre: v.articulo || 'Artículo', cantidad: cant, precioUnit: pUnit, subtotal: sub }];
+}
+
+function resumenArticulosTexto(v){
+  const items = getVentaItems(v);
+  return items.map(it => `${it.cantidad > 1 ? it.cantidad + '× ' : ''}${it.nombre}`).join(', ');
 }
 
 /* ================= RENDERIZADOR MULTIMONEDA ================= */
@@ -757,7 +906,10 @@ function renderLista(){
   const q = busqueda.toLowerCase().trim();
   let items = state.ventas.map(v => ({ v, r: resumenVenta(v) }));
 
-  if(q) items = items.filter(({v}) => v.cliente.toLowerCase().includes(q) || v.articulo.toLowerCase().includes(q));
+  if(q) items = items.filter(({v}) => {
+    const arts = resumenArticulosTexto(v).toLowerCase();
+    return v.cliente.toLowerCase().includes(q) || v.articulo.toLowerCase().includes(q) || arts.includes(q);
+  });
 
   if(tabActual === 'aldia')    items = items.filter(x => x.r.estado === 'AL DÍA');
   if(tabActual === 'vencidos') items = items.filter(x => x.r.estado === 'VENCIDA');
@@ -777,14 +929,14 @@ function renderLista(){
           <div class="tbl-wrap">
             <table class="tbl">
               <thead><tr>
-                <th>Cliente</th><th>Artículo</th>
+                <th>Cliente</th><th>Artículos</th>
                 <th class="num">Monto vencido (${mon})</th><th class="num">Días de retraso</th>
               </tr></thead>
               <tbody>
                 ${items.map(({v,r}) => `
                   <tr data-ver="${v.id}">
                     <td><b>⛳ ${esc(v.cliente)}</b></td>
-                    <td style="color:var(--muted)">${esc(v.articulo)}</td>
+                    <td style="color:var(--muted)">${esc(resumenArticulosTexto(v))}</td>
                     <td class="num">${renderMulti(r.montoVencido, { clsMain: 'bad', right: true })}</td>
                     <td class="num"><span class="badge b-vencida">${r.diasRetraso} día(s)</span></td>
                   </tr>`).join('')}
@@ -815,21 +967,23 @@ function renderLista(){
     const badge = mora ? 'b-vencida' : r.estado === 'PAGADA' ? 'b-pagada' : 'b-pendiente';
     const txtEstado = mora ? 'VENCIDA' : r.estado;
     
-    const infoVenta = v.monedaOriginal === 'USD' 
-      ? '' 
-      : `<br><span style="font-size:10px;color:var(--accent)">Pactado: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)}</span>`;
+    const vItems = getVentaItems(v);
+    const artsResumen = vItems.map(it => `${it.cantidad > 1 ? `<b>${it.cantidad}×</b> ` : ''}${esc(it.nombre)}`).join(', ');
+    const infoVenta = (v.monedaOriginal !== 'USD' || vItems.length > 1 || (vItems[0] && vItems[0].cantidad > 1))
+      ? `<br><span style="font-size:10px;color:var(--accent)">Pactado: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)} (${vItems.length} renglón${vItems.length > 1 ? 'es' : ''})</span>`
+      : '';
 
     return `
       <article class="card ${mora ? 'mora' : ''}">
         <div class="card-head">
           <div>
             <h3>${mora ? '⛳ ' : ''}${esc(v.cliente)}</h3>
-            <p>${esc(v.articulo)} · ${fmtFecha(v.fechaVenta)}${infoVenta}</p>
+            <p>${artsResumen} · ${fmtFecha(v.fechaVenta)}${infoVenta}</p>
           </div>
           <span class="badge ${badge}">${txtEstado}</span>
         </div>
         <div class="grid4">
-          <div><small class="g-lbl">Precio (${mon})</small>${renderMulti(v.montoTotalUSD)}</div>
+          <div><small class="g-lbl">Total (${mon})</small>${renderMulti(v.montoTotalUSD)}</div>
           <div><small class="g-lbl">Abonado (${mon})</small>${renderMulti(r.totalPagadoUSD)}</div>
           <div><small class="g-lbl">Saldo (${mon})</small><span style="color:${r.saldoTotal > 0 ? 'var(--warn)' : 'var(--ok)'}">${renderMulti(r.saldoTotal)}</span></div>
           <div><small class="g-lbl">Próx. vence</small><b style="font-size:12.5px">${r.proxima ? fmtFecha(r.proxima.fechaVencimiento) : '—'}</b></div>
@@ -930,7 +1084,7 @@ function renderCatalogoModal(){
   $('#catCount').textContent = state.catalogo.length;
   const cont = $('#catLista');
   if(!state.catalogo.length){
-    cont.innerHTML = `<div class="empty-mini">Aún no has guardado artículos en el catálogo rápido.<br>Agrega tus productos frecuentes arriba para seleccionarlos con 1 clic al crear una venta.</div>`;
+    cont.innerHTML = `<div class="empty-mini">Aún no has guardado artículos en el catálogo rápido.<br>Agrega tus productos frecuentes arriba para añadirlos con 1 clic al crear una venta.</div>`;
     return;
   }
   cont.innerHTML = state.catalogo.map(item => {
@@ -939,7 +1093,7 @@ function renderCatalogoModal(){
       <div class="cat-item">
         <div class="cat-item-info">
           <b>${esc(item.nombre)}</b>
-          <small>Precio base: <span style="color:var(--accent);font-weight:700">${fmtMoney(item.precio, item.moneda)}</span> · ${textoMultiPlano(montoUSD)}</small>
+          <small>Precio unitario: <span style="color:var(--accent);font-weight:700">${fmtMoney(item.precio, item.moneda)}</span> · ${textoMultiPlano(montoUSD)}</small>
         </div>
         <div class="cat-item-actions">
           <button type="button" data-cat-edit="${item.id}" title="Editar">✏️</button>
@@ -1009,23 +1163,35 @@ function renderChipsCatalogoVenta(){
     return;
   }
   cont.innerHTML = state.catalogo.map(it => `
-    <span class="cat-chip" data-usar-cat="${it.id}" title="Clic para aplicar artículo y precio">
-      <span>${esc(it.nombre)}</span>
+    <span class="cat-chip" data-usar-cat="${it.id}" title="Clic para agregar este artículo a la venta">
+      <span>+ ${esc(it.nombre)}</span>
       <b>${fmtMoney(it.precio, it.moneda)}</b>
     </span>`).join('');
 
   $$('#catChipsVenta [data-usar-cat]').forEach(chip => chip.addEventListener('click', () => {
     const it = state.catalogo.find(x => x.id === chip.dataset.usarCat);
     if(!it) return;
-    $('#fArticulo').value = it.nombre;
-    $('#fMoneda').value = it.moneda;
-    $('#fMonto').value = it.precio;
-    $('#fMonedaInicial').value = it.moneda;
+    const monedaVenta = $('#fMoneda').value;
+    const precioConv = convertirMoneda(it.precio, it.moneda, monedaVenta);
 
-    actualizarHints();
-    if(cuotasPristine){ generarCuotas(); renderCuotasDraft(); }
-    actualizarIndicador();
-    toast(`📦 Aplicado: ${it.nombre} (${fmtMoney(it.precio, it.moneda)})`, 'ok');
+    // Si hay un único renglón vacío, lo rellenamos; si no, agregamos uno nuevo
+    if(itemsDraft.length === 1 && !itemsDraft[0].nombre.trim() && itemsDraft[0].precioUnit <= 0){
+      itemsDraft[0].nombre = it.nombre;
+      itemsDraft[0].cantidad = 1;
+      itemsDraft[0].precioUnit = precioConv;
+    } else {
+      // Si ya existe ese mismo artículo en la lista, incrementamos su cantidad en 1
+      const existente = itemsDraft.find(r => r.nombre.trim().toLowerCase() === it.nombre.trim().toLowerCase() && Math.abs(r.precioUnit - precioConv) < 0.01);
+      if(existente){
+        existente.cantidad += 1;
+      } else {
+        itemsDraft.push({ id: uid(), nombre: it.nombre, cantidad: 1, precioUnit: precioConv });
+      }
+    }
+
+    renderItemsDraft();
+    recalcularVentaEnVivo();
+    toast(`📦 Añadido: ${it.nombre} (${fmtMoney(precioConv, monedaVenta)})`, 'ok');
   }));
 }
 
@@ -1034,7 +1200,7 @@ function exportarCSV(){
   if(!state.ventas.length) return toast('⚠ No hay ventas para exportar', 'bad');
   
   const rows = [[
-    'Cliente','Articulo','Fecha Venta',
+    'Cliente','Articulos Detalle','Fecha Venta',
     'Monto USD','Monto COP','Monto VES',
     'Abonado USD','Abonado COP','Abonado VES',
     'Saldo USD','Saldo COP','Saldo VES',
@@ -1042,8 +1208,10 @@ function exportarCSV(){
   ]];
   state.ventas.forEach(v => {
     const r = resumenVenta(v);
+    const vItems = getVentaItems(v);
+    const det = vItems.map(it => `${it.cantidad}x ${it.nombre} (${fmtMoney(it.precioUnit, v.monedaOriginal)} c/u = ${fmtMoney(it.subtotal, v.monedaOriginal)})`).join(' | ');
     rows.push([
-      `"${v.cliente}"`, `"${v.articulo}"`, v.fechaVenta,
+      `"${v.cliente}"`, `"${det}"`, v.fechaVenta,
       v.montoTotalUSD, convertirDesdeUSD(v.montoTotalUSD, 'COP'), convertirDesdeUSD(v.montoTotalUSD, 'VES'),
       r.totalPagadoUSD, convertirDesdeUSD(r.totalPagadoUSD, 'COP'), convertirDesdeUSD(r.totalPagadoUSD, 'VES'),
       r.saldoTotal, convertirDesdeUSD(r.saldoTotal, 'COP'), convertirDesdeUSD(r.saldoTotal, 'VES'),
@@ -1107,13 +1275,15 @@ function generarReportePDF() {
 
       <h3>Listado General de Ventas</h3>
       <table>
-        <thead><tr><th>Cliente</th><th>Artículo</th><th>Fecha</th><th class="num">Monto (${mon})</th><th class="num">Abonado (${mon})</th><th class="num">Saldo (${mon})</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Cliente</th><th>Artículos / Detalle</th><th>Fecha</th><th class="num">Monto (${mon})</th><th class="num">Abonado (${mon})</th><th class="num">Saldo (${mon})</th><th>Estado</th></tr></thead>
         <tbody>
           ${state.ventas.map(v => {
             const r = resumenVenta(v);
+            const vItems = getVentaItems(v);
+            const detArt = vItems.map(it => `${it.cantidad}× ${it.nombre} (${fmtMoney(it.precioUnit, v.monedaOriginal)})`).join('<br>');
             return `<tr>
               <td>${v.cliente}</td>
-              <td>${v.articulo}</td>
+              <td>${detArt}</td>
               <td>${fmtFecha(v.fechaVenta)}</td>
               <td class="num">${textoMultiPlano(v.montoTotalUSD)}</td>
               <td class="num">${textoMultiPlano(r.totalPagadoUSD)}</td>
@@ -1178,6 +1348,7 @@ function imprimirRecordatorio(){
   if(!v) return;
   const r = resumenVenta(v);
   const mon = state.monedaVista;
+  const vItems = getVentaItems(v);
   
   const win = window.open('', '_blank');
   win.document.write(`
@@ -1187,11 +1358,12 @@ function imprimirRecordatorio(){
       .header { text-align: center; margin-bottom: 24px; border-bottom: 2px dashed #ccc; padding-bottom: 15px; }
       .header h1 { margin: 0 0 5px 0; color: #0f172a; font-size: 22px; }
       .header p { margin: 2px 0; font-size: 13px; color: #555; }
-      .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13.5px; margin-bottom: 22px; }
+      .info { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13.5px; margin-bottom: 18px; }
       .info b { color: #0f172a; }
-      table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 12px; }
-      th, td { border: 1px solid #ddd; padding: 9px; text-align: left; }
+      table { width: 100%; border-collapse: collapse; margin-bottom: 22px; font-size: 12px; }
+      th, td { border: 1px solid #ddd; padding: 8px 9px; text-align: left; }
       th { background: #f8fafc; font-weight: bold; color: #333; }
+      .num { text-align: right; }
       .mora { color: #dc2626; font-weight: bold; }
       .total-box { text-align: right; font-size: 16px; padding: 15px; background: #f8fafc; border: 1px solid #ddd; border-radius: 8px; margin-bottom: 28px; }
       .total-box b { color: #dc2626; }
@@ -1204,21 +1376,36 @@ function imprimirRecordatorio(){
       </div>
       <div class="info">
         <div><b>Cliente:</b> ${v.cliente}</div>
-        <div><b>Artículo:</b> ${v.articulo}</div>
         <div><b>Fecha de Venta:</b> ${fmtFecha(v.fechaVenta)}</div>
         <div><b>Estado:</b> ${r.estado}</div>
-        <div><b>Precio Total:</b> ${textoMultiPlano(v.montoTotalUSD)}</div>
+        <div><b>Moneda de Pacto:</b> ${v.monedaOriginal}</div>
+        <div><b>Total Venta:</b> ${textoMultiPlano(v.montoTotalUSD)}</div>
         <div><b>Abonos Registrados:</b> ${textoMultiPlano(r.totalPagadoUSD)}</div>
       </div>
+
+      <h4 style="margin:0 0 8px 0;font-size:12px;text-transform:uppercase;color:#555">Detalle de Artículos</h4>
       <table>
-        <thead><tr><th>#</th><th>Vencimiento</th><th>Monto (${mon})</th><th>Pagado (${mon})</th><th>Saldo (${mon})</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Artículo</th><th class="num">Cant.</th><th class="num">Precio Unit. (${v.monedaOriginal})</th><th class="num">Subtotal (${v.monedaOriginal})</th></tr></thead>
+        <tbody>
+          ${vItems.map(it => `<tr>
+            <td>${it.nombre}</td>
+            <td class="num">${it.cantidad}</td>
+            <td class="num">${fmtMoney(it.precioUnit, v.monedaOriginal)}</td>
+            <td class="num"><b>${fmtMoney(it.subtotal, v.monedaOriginal)}</b></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+
+      <h4 style="margin:0 0 8px 0;font-size:12px;text-transform:uppercase;color:#555">Cronograma de Cuotas</h4>
+      <table>
+        <thead><tr><th>#</th><th>Vencimiento</th><th class="num">Monto (${mon})</th><th class="num">Pagado (${mon})</th><th class="num">Saldo (${mon})</th><th>Estado</th></tr></thead>
         <tbody>
           ${r.cuotas.map(c => `<tr>
             <td>${c.nro}</td>
             <td>${fmtFecha(c.fechaVencimiento)}</td>
-            <td>${textoMultiPlano(c.montoUSD)}</td>
-            <td>${textoMultiPlano(c.pagado)}</td>
-            <td>${textoMultiPlano(c.saldo)}</td>
+            <td class="num">${textoMultiPlano(c.montoUSD)}</td>
+            <td class="num">${textoMultiPlano(c.pagado)}</td>
+            <td class="num">${textoMultiPlano(c.saldo)}</td>
             <td class="${c.estado === 'VENCIDA' ? 'mora' : ''}">${c.estado}</td>
           </tr>`).join('')}
         </tbody>
@@ -1236,8 +1423,28 @@ function imprimirRecordatorio(){
   setTimeout(() => win.print(), 250);
 }
 
-/* ================= MODAL: VENTA ================= */
+/* ================= MODAL: VENTA (MULTI-ARTÍCULO) ================= */
 let editandoId = null, cuotasDraft = [], cuotasPristine = true;
+let itemsDraft = [];
+
+function getSubtotalRenglon(it, moneda){
+  const cant = Math.max(0, parseInt(it.cantidad) || 0);
+  const pUnit = Math.max(0, Number(it.precioUnit) || 0);
+  const raw = cant * pUnit;
+  return (moneda === 'COP' || moneda === 'VES') ? Math.round(raw) : round2(raw);
+}
+
+function getTotalVentaOriginal() {
+  const moneda = $('#fMoneda').value;
+  const suma = itemsDraft.reduce((s, it) => s + getSubtotalRenglon(it, moneda), 0);
+  return (moneda === 'COP' || moneda === 'VES') ? Math.round(suma) : round2(suma);
+}
+
+function getVentaTotalUSD() {
+  const totalOrig = getTotalVentaOriginal();
+  const moneda = $('#fMoneda').value;
+  return round2(totalOrig / getTasa(moneda));
+}
 
 function getMontoUSD(selMonto, selMoneda) {
   const monto = num($(selMonto).value);
@@ -1245,20 +1452,54 @@ function getMontoUSD(selMonto, selMoneda) {
   return round2(monto / getTasa(moneda));
 }
 
+function renderItemsDraft(){
+  const moneda = $('#fMoneda').value;
+  $('#lblCountRenglones').textContent = itemsDraft.length;
+  const cont = $('#listaItemsDraft');
+
+  cont.innerHTML = itemsDraft.map((it, idx) => {
+    const sub = getSubtotalRenglon(it, moneda);
+    return `
+      <div class="item-row" data-item-idx="${idx}">
+        <span class="item-idx">${idx + 1}</span>
+        <input class="item-art inp-item-nombre" placeholder="Ej: Franelas" value="${esc(it.nombre)}">
+        <input class="item-cant inp-item-cant" type="number" step="1" min="1" value="${it.cantidad}" title="Cantidad">
+        <input class="item-unit inp-item-precio" type="number" step="0.01" min="0" placeholder="0.00" value="${it.precioUnit > 0 ? it.precioUnit : ''}" title="Precio unitario (${moneda})">
+        <span class="item-sub" title="Total renglón">${fmtMoney(sub, moneda)}</span>
+        <button type="button" class="danger btn-del-item" data-del-item="${idx}" title="Quitar renglón" ${itemsDraft.length <= 1 ? 'disabled' : ''}>✕</button>
+      </div>`;
+  }).join('');
+}
+
 function actualizarHints() {
-  const uMonto = getMontoUSD('#fMonto', '#fMoneda');
+  const moneda = $('#fMoneda').value;
+  const totalOrig = getTotalVentaOriginal();
+  const uMonto = getVentaTotalUSD();
   const uInicial = getMontoUSD('#fInicial', '#fMonedaInicial');
-  
-  $('#hintMonto').textContent = uMonto > 0 
-    ? `≈ $${uMonto.toFixed(2)} USD · ${fmtMoney(convertirDesdeUSD(uMonto, 'COP'), 'COP')} · ${fmtMoney(convertirDesdeUSD(uMonto, 'VES'), 'VES')}` 
-    : '';
+  const totalUnds = itemsDraft.reduce((s, it) => s + Math.max(0, parseInt(it.cantidad) || 0), 0);
+
+  $('#lblCalcDetalle').textContent = `${itemsDraft.length} art. / ${totalUnds} und${totalUnds !== 1 ? 's' : ''}`;
+  $('#valTotalVenta').textContent = fmtMoney(totalOrig, moneda);
+
+  if (uMonto > 0) {
+    $('#eqTotalVenta').textContent = `Equivalencias: $${uMonto.toFixed(2)} USD · ${fmtMoney(convertirDesdeUSD(uMonto, 'COP'), 'COP')} · ${fmtMoney(convertirDesdeUSD(uMonto, 'VES'), 'VES')}`;
+  } else {
+    $('#eqTotalVenta').textContent = 'Agrega artículos, cantidades y precios unitarios';
+  }
+
   $('#hintInicial').textContent = uInicial > 0 
     ? `≈ $${uInicial.toFixed(2)} USD · ${fmtMoney(convertirDesdeUSD(uInicial, 'COP'), 'COP')} · ${fmtMoney(convertirDesdeUSD(uInicial, 'VES'), 'VES')}` 
     : '';
 }
 
+function recalcularVentaEnVivo(){
+  actualizarHints();
+  if(cuotasPristine){ generarCuotas(); renderCuotasDraft(); }
+  actualizarIndicador();
+}
+
 function generarCuotas(){
-  const montoUSD = getMontoUSD('#fMonto', '#fMoneda');
+  const montoUSD = getVentaTotalUSD();
   const inicialUSD = getMontoUSD('#fInicial', '#fMonedaInicial');
   
   const n = Math.max(1, Math.min(60, parseInt($('#fNCuotas').value) || 1));
@@ -1280,6 +1521,7 @@ function generarCuotas(){
   }
   cuotasPristine = true;
 }
+
 function renderCuotasDraft(){
   const cont = $('#listaCuotasDraft');
   if(!cuotasDraft.length){
@@ -1294,8 +1536,9 @@ function renderCuotasDraft(){
       <span class="cuota-fecha">${fmtFecha(c.fechaVencimiento)}</span>
     </div>`).join('');
 }
+
 function actualizarIndicador(){
-  const montoUSD = getMontoUSD('#fMonto', '#fMoneda');
+  const montoUSD = getVentaTotalUSD();
   const inicialUSD = getMontoUSD('#fInicial', '#fMonedaInicial');
   const sumaCuotasUSD = round2(cuotasDraft.reduce((s,c) => s + c.montoUSD, 0));
   const totalUSD = round2(inicialUSD + sumaCuotasUSD);
@@ -1309,14 +1552,14 @@ function actualizarIndicador(){
     el.textContent = '✅ montos ajustados';
   } else {
     let msg = '❌ ajustar montos';
-    if(montoUSD <= 0) msg += ' · define el precio del artículo';
+    if(montoUSD <= 0) msg += ' · agrega artículos con cantidad y precio';
     else if(!cuotasDraft.length) msg += ' · genera las cuotas';
     else if(diff > 0) msg += ` · faltan $${diff.toFixed(2)}`;
     else msg += ` · sobran $${Math.abs(diff).toFixed(2)}`;
     el.textContent = msg;
   }
   $('#detalleMontos').textContent =
-    `Inicial $${inicialUSD.toFixed(2)} + ${cuotasDraft.length} cuota(s) $${sumaCuotasUSD.toFixed(2)} = $${totalUSD.toFixed(2)}  ·  Precio Total: $${montoUSD.toFixed(2)} USD`;
+    `Inicial $${inicialUSD.toFixed(2)} + ${cuotasDraft.length} cuota(s) $${sumaCuotasUSD.toFixed(2)} = $${totalUSD.toFixed(2)}  ·  Total Venta: $${montoUSD.toFixed(2)} USD`;
 }
 
 function abrirModalVenta(ventaId = null){
@@ -1324,13 +1567,23 @@ function abrirModalVenta(ventaId = null){
   const v = ventaId ? state.ventas.find(x => x.id === ventaId) : null;
   $('#mVentaTitulo').textContent = v ? 'Editar Venta' : 'Nueva Venta';
   $('#fCliente').value = v ? v.cliente : '';
-  $('#fArticulo').value = v ? v.articulo : '';
   
-  $('#fMonto').value = v ? v.montoTotalOriginal : '';
-  $('#fMoneda').value = v ? v.monedaOriginal : (state.monedaVista || 'USD');
+  const monDefault = v ? v.monedaOriginal : (state.monedaVista || 'USD');
+  $('#fMoneda').value = monDefault;
   $('#fInicial').value = v ? v.pagoInicialOriginal : 0;
-  $('#fMonedaInicial').value = v ? v.monedaOriginal : (state.monedaVista || 'USD');
+  $('#fMonedaInicial').value = monDefault;
   
+  if(v){
+    itemsDraft = getVentaItems(v).map(it => ({
+      id: uid(),
+      nombre: it.nombre,
+      cantidad: it.cantidad,
+      precioUnit: it.precioUnit
+    }));
+  } else {
+    itemsDraft = [{ id: uid(), nombre: '', cantidad: 1, precioUnit: 0 }];
+  }
+
   $('#fFecha').value = v ? v.fechaVenta : todayISO();
   $('#fNCuotas').value = v ? v.cuotas.length : 3;
   $('#fPeriodo').value = '30';
@@ -1345,6 +1598,7 @@ function abrirModalVenta(ventaId = null){
     generarCuotas();
   }
   renderChipsCatalogoVenta();
+  renderItemsDraft();
   renderCuotasDraft();
   actualizarHints();
   actualizarIndicador();
@@ -1354,10 +1608,25 @@ function abrirModalVenta(ventaId = null){
 
 function guardarVenta(){
   const cliente = $('#fCliente').value.trim();
-  const articulo = $('#fArticulo').value.trim();
-  
-  const montoOrig = round2(num($('#fMonto').value));
   const monedaOrig = $('#fMoneda').value;
+
+  if(!cliente) return toast('⚠ El nombre del cliente es obligatorio', 'bad');
+  if(!itemsDraft.length) return toast('⚠ Agrega al menos un artículo a la venta', 'bad');
+
+  const itemsLimpiados = [];
+  for(let i = 0; i < itemsDraft.length; i++){
+    const it = itemsDraft[i];
+    const nombre = (it.nombre || '').trim();
+    const cant = parseInt(it.cantidad);
+    const pUnit = (monedaOrig === 'COP' || monedaOrig === 'VES') ? Math.round(Number(it.precioUnit) || 0) : round2(Number(it.precioUnit) || 0);
+    if(!nombre) return toast(`⚠ Falta el nombre en el renglón #${i + 1}`, 'bad');
+    if(isNaN(cant) || cant < 1) return toast(`⚠ Cantidad inválida en "${nombre}"`, 'bad');
+    if(pUnit <= 0) return toast(`⚠ Precio unitario inválido en "${nombre}"`, 'bad');
+    const subtotal = getSubtotalRenglon({ cantidad: cant, precioUnit: pUnit }, monedaOrig);
+    itemsLimpiados.push({ nombre, cantidad: cant, precioUnit: pUnit, subtotal });
+  }
+
+  const montoOrig = getTotalVentaOriginal();
   const tasaVenta = getTasa(monedaOrig);
   const montoUSD = round2(montoOrig / tasaVenta);
 
@@ -1368,17 +1637,15 @@ function guardarVenta(){
 
   const fechaVenta = $('#fFecha').value || todayISO();
 
-  if(!cliente) return toast('⚠ El nombre del cliente es obligatorio', 'bad');
-  if(!articulo) return toast('⚠ Indica el artículo comprado', 'bad');
-  if(montoUSD <= 0) return toast('⚠ El monto total debe ser mayor a 0', 'bad');
+  if(montoUSD <= 0) return toast('⚠ El total de la venta debe ser mayor a 0', 'bad');
   if(inicialUSD < 0) return toast('⚠ El pago inicial no puede ser negativo', 'bad');
-  if(inicialUSD > montoUSD) return toast('⚠ El pago inicial no puede superar el precio', 'bad');
+  if(inicialUSD > montoUSD) return toast('⚠ El pago inicial no puede superar el total de la venta', 'bad');
   if(!cuotasDraft.length) return toast('⚠ Genera al menos una cuota', 'bad');
   if(cuotasDraft.some(c => c.montoUSD <= 0)) return toast('⚠ Todas las cuotas deben tener monto mayor a 0', 'bad');
 
   const sumaCuotasUSD = round2(cuotasDraft.reduce((s,c) => s + c.montoUSD, 0));
   if(Math.abs(round2(inicialUSD + sumaCuotasUSD) - montoUSD) > 0.01){
-    return toast('❌ Inicial + cuotas no coincide con el precio. Ajusta los montos.', 'bad');
+    return toast('❌ Inicial + cuotas no coincide con el total de la venta. Ajusta los montos.', 'bad');
   }
 
   const cuotasFinales = cuotasDraft.map((c, i) => ({
@@ -1389,6 +1656,9 @@ function guardarVenta(){
     fechaVencimiento: addDays(fechaVenta, c.dias)
   }));
 
+  const articuloResumen = itemsLimpiados.map(it => `${it.cantidad > 1 ? it.cantidad + '× ' : ''}${it.nombre}`).join(', ');
+  const totalUnds = itemsLimpiados.reduce((s, it) => s + it.cantidad, 0);
+
   if(editandoId){
     const v = state.ventas.find(x => x.id === editandoId);
     const abonado = totalAbonos(v);
@@ -1397,7 +1667,9 @@ function guardarVenta(){
       return toast(`❌ Los abonos registrados ($${abonado}) superan el nuevo saldo ($${nuevoSaldo})`, 'bad');
     }
     v.cliente = cliente;
-    v.articulo = articulo;
+    v.articulo = articuloResumen;
+    v.items = itemsLimpiados;
+    v.cantidad = totalUnds;
     v.montoTotalUSD = montoUSD;
     v.montoTotalOriginal = montoOrig;
     v.monedaOriginal = monedaOrig;
@@ -1422,7 +1694,10 @@ function guardarVenta(){
     toast('✅ Venta actualizada', 'ok');
   } else {
     state.ventas.unshift({
-      id: uid(), cliente, articulo,
+      id: uid(), cliente,
+      articulo: articuloResumen,
+      items: itemsLimpiados,
+      cantidad: totalUnds,
       montoTotalUSD: montoUSD, 
       montoTotalOriginal: montoOrig,
       monedaOriginal: monedaOrig,
@@ -1449,19 +1724,20 @@ function abrirDetalle(id){
   if(!v) return;
   const r = resumenVenta(v);
   const mon = state.monedaVista;
+  const vItems = getVentaItems(v);
 
   const badge = r.estado === 'VENCIDA' ? 'b-vencida' : r.estado === 'PAGADA' ? 'b-pagada' : 'b-pendiente';
   const cuotaBadge = e => e === 'PAGADA' ? 'b-pagada' : e === 'VENCIDA' ? 'b-vencida' : e === 'PARCIAL' ? 'b-parcial' : 'b-pendiente';
 
   let infoOrig = `<div style="margin-top:6px; font-size:11.5px; color:var(--muted);">
-    Operación pactada en: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)}</div>`;
+    Operación pactada en: ${fmtMoney(v.montoTotalOriginal, v.monedaOriginal)} (${vItems.length} renglón${vItems.length > 1 ? 'es' : ''})</div>`;
 
   $('#dTitulo').textContent = (r.estado === 'VENCIDA' ? '⛳ ' : '') + v.cliente;
   $('#dBody').innerHTML = `
     <div class="info-box">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
         <div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">${esc(v.articulo)} · vendido el ${fmtFecha(v.fechaVenta)}</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:4px">Vendido el ${fmtFecha(v.fechaVenta)}</div>
           <div>${renderMulti(v.montoTotalUSD, { inline: true })}</div>
           ${infoOrig}
         </div>
@@ -1473,6 +1749,24 @@ function abrirDetalle(id){
         <div><small style="color:var(--muted);font-size:10.5px;display:block;margin-bottom:3px">SALDO (${mon})</small><span style="color:${r.saldoTotal>0?'var(--warn)':'var(--ok)'}">${renderMulti(r.saldoTotal)}</span></div>
       </div>
       ${r.diasRetraso > 0 ? `<div style="margin-top:11px;font-size:12px;color:var(--danger)">⛳ ${r.diasRetraso} día(s) de retraso sobre la cuota más antigua</div>` : ''}
+    </div>
+
+    <div class="sec-title">Detalle de artículos vendidos (${v.monedaOriginal})</div>
+    <div class="tbl-wrap" style="margin-bottom:14px">
+      <table class="tbl">
+        <thead><tr>
+          <th>Artículo</th><th class="num">Cant.</th><th class="num">P. Unitario</th><th class="num">Subtotal</th>
+        </tr></thead>
+        <tbody>
+          ${vItems.map(it => `
+            <tr style="cursor:default">
+              <td><b>${esc(it.nombre)}</b></td>
+              <td class="num">${it.cantidad}</td>
+              <td class="num">${fmtMoney(it.precioUnit, v.monedaOriginal)}</td>
+              <td class="num" style="color:var(--ok);font-weight:700">${fmtMoney(it.subtotal, v.monedaOriginal)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
     </div>
 
     <div class="sec-title">Cronograma de cuotas (${mon})</div>
@@ -1531,7 +1825,7 @@ function abrirAbono(id){
   
   $('#aInfo').innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-      <div><b>${esc(v.cliente)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(v.articulo)}</div></div>
+      <div><b>${esc(v.cliente)}</b><div style="font-size:11.5px;color:var(--muted)">${esc(resumenArticulosTexto(v))}</div></div>
       <div style="text-align:right">
         <small style="color:var(--muted);font-size:10.5px;display:block">SALDO PENDIENTE</small>
         <span style="color:var(--warn)">${renderMulti(r.saldoTotal, { right: true })}</span>
@@ -1751,18 +2045,60 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape') $$('.modal.open').forEach(m => m.classList.remove('open'));
 });
 
-// Formulario de venta
-['#fMonto', '#fInicial', '#fMoneda', '#fMonedaInicial', '#fNCuotas', '#fFecha', '#fPeriodo', '#fPeriodoCustom'].forEach(sel => {
+// Gestión dinámica de renglones de artículos en venta
+$('#btnAgregarRenglon').addEventListener('click', () => {
+  itemsDraft.push({ id: uid(), nombre: '', cantidad: 1, precioUnit: 0 });
+  renderItemsDraft();
+  recalcularVentaEnVivo();
+  const inputs = $$('#listaItemsDraft .inp-item-nombre');
+  if(inputs.length) inputs[inputs.length - 1].focus();
+});
+
+$('#listaItemsDraft').addEventListener('input', e => {
+  const row = e.target.closest('.item-row');
+  if(!row) return;
+  const idx = +row.dataset.itemIdx;
+  const it = itemsDraft[idx];
+  if(!it) return;
+
+  if(e.target.classList.contains('inp-item-nombre')){
+    it.nombre = e.target.value;
+  } else if(e.target.classList.contains('inp-item-cant')){
+    it.cantidad = Math.max(1, parseInt(e.target.value) || 1);
+  } else if(e.target.classList.contains('inp-item-precio')){
+    it.precioUnit = Math.max(0, num(e.target.value));
+  }
+
+  const moneda = $('#fMoneda').value;
+  row.querySelector('.item-sub').textContent = fmtMoney(getSubtotalRenglon(it, moneda), moneda);
+  recalcularVentaEnVivo();
+});
+
+$('#listaItemsDraft').addEventListener('click', e => {
+  const btnDel = e.target.closest('[data-del-item]');
+  if(!btnDel || itemsDraft.length <= 1) return;
+  const idx = +btnDel.dataset.delItem;
+  itemsDraft.splice(idx, 1);
+  renderItemsDraft();
+  recalcularVentaEnVivo();
+});
+
+// Cambio de moneda de la venta
+$('#fMoneda').addEventListener('change', () => {
+  $('#fMonedaInicial').value = $('#fMoneda').value;
+  renderItemsDraft();
+  recalcularVentaEnVivo();
+});
+
+// Otros campos del formulario de venta
+['#fInicial', '#fMonedaInicial', '#fNCuotas', '#fFecha', '#fPeriodo', '#fPeriodoCustom'].forEach(sel => {
   $(sel).addEventListener('input', () => {
     if($('#fPeriodo').value === 'custom') $('#wrapCustom').hidden = false;
     else $('#wrapCustom').hidden = true;
-    
-    actualizarHints();
-    
-    if(cuotasPristine){ generarCuotas(); renderCuotasDraft(); }
-    actualizarIndicador();
+    recalcularVentaEnVivo();
   });
 });
+
 $('#btnGenerar').addEventListener('click', () => {
   generarCuotas(); renderCuotasDraft(); actualizarIndicador();
   toast('⚙️ Cuotas regeneradas');
