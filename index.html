@@ -140,7 +140,7 @@ label input,label select{margin-top:5px}
 .filtros-cob label{flex:1;min-width:140px}
 
 /* ---------- CATÁLOGO RÁPIDO ---------- */
-.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;margin-bottom:10px}
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;margin-bottom:12px}
 .cat-chip{
   display:inline-flex;align-items:center;gap:6px;
   background:var(--panel2);border:1px solid rgba(34,211,238,.35);
@@ -171,47 +171,48 @@ label input,label select{margin-top:5px}
 }
 .items-head-title{font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px}
 .items-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.items-list{display:flex;flex-direction:column;gap:8px}
+.items-list{display:flex;flex-direction:column;gap:10px}
 .item-row{
   display:grid;
-  grid-template-columns:24px 1fr 78px 115px 115px 34px;
-  gap:7px;
-  align-items:center;
+  grid-template-columns:26px minmax(180px,1.5fr) 82px minmax(135px,1fr) minmax(110px,auto) 34px;
+  gap:8px;
+  align-items:end;
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:10px;
-  padding:7px 9px;
+  border-radius:11px;
+  padding:10px;
 }
-.item-idx{font-size:11.5px;font-weight:800;color:var(--accent);text-align:center}
-.item-row input{padding:7px 9px;font-size:13px}
+.item-idx{
+  font-size:12px;font-weight:800;color:var(--accent);
+  text-align:center;align-self:center;
+}
+.item-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.item-field span{
+  font-size:10.5px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.4px;
+}
+.item-field input{padding:8px 10px;font-size:13.5px}
+.item-sub-box{
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:center;
+  min-width:0;padding-bottom:4px;
+}
+.item-sub-box small{
+  font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-weight:700;
+}
 .item-sub{
-  text-align:right;
-  font-size:12.5px;
+  font-size:13px;
   font-weight:800;
   color:var(--ok);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
 }
 .btn-del-item{
-  padding:6px 0;
-  width:32px;
-  height:32px;
+  padding:0;
+  width:34px;
+  height:36px;
   display:grid;
   place-items:center;
   font-size:13px;
-}
-.item-cols-hdr{
-  display:grid;
-  grid-template-columns:24px 1fr 78px 115px 115px 34px;
-  gap:7px;
-  padding:0 9px 4px;
-  font-size:10px;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  color:var(--muted);
-  font-weight:700;
 }
 
 /* ---------- RESUMEN TOTAL VENTA EN MODAL ---------- */
@@ -247,7 +248,7 @@ label input,label select{margin-top:5px}
   box-shadow:0 30px 80px rgba(0,0,0,.6);animation:pop .2s ease;
   overflow:hidden;
 }
-.modal-box.wide{max-width:820px}
+.modal-box.wide{max-width:850px}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
 .modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
 .modal-head h2{margin:0;font-size:16px}
@@ -297,24 +298,30 @@ label input,label select{margin-top:5px}
 .footer-app strong.title{color:var(--warn);font-size:13px;letter-spacing:.3px;font-weight:700}
 .footer-app a{color:var(--accent);text-decoration:none}
 
-@media(max-width:680px){
+@media(max-width:740px){
   .form-grid{grid-template-columns:1fr}
   .cat-form{grid-template-columns:1fr}
-  .item-cols-hdr{display:none}
   .item-row{
-    grid-template-columns:22px 1fr 32px;
+    grid-template-columns:22px 86px 1fr 34px;
     grid-template-areas:
-      "idx art del"
-      ". cant unit"
-      ". sub sub";
-    gap:6px;
+      "idx art art del"
+      ". cant unit unit"
+      ". sub sub sub";
+    gap:8px;
   }
   .item-idx{grid-area:idx}
   .item-art{grid-area:art}
-  .btn-del-item{grid-area:del}
+  .btn-del-item{grid-area:del;align-self:end}
   .item-cant{grid-area:cant}
   .item-unit{grid-area:unit}
-  .item-sub{grid-area:sub;text-align:right;padding-top:2px;border-top:1px dashed var(--border)}
+  .item-sub-box{
+    grid-area:sub;
+    flex-direction:row;
+    justify-content:space-between;
+    align-items:center;
+    padding-top:6px;
+    border-top:1px dashed var(--border);
+  }
   .cuota-row{grid-template-columns:28px 1fr 1fr;grid-template-areas:"n m d" ". f f"}
   .cuota-nro{grid-area:n}.cuota-row label:nth-of-type(1){grid-area:m}
   .cuota-row label:nth-of-type(2){grid-area:d}.cuota-fecha{grid-area:f;text-align:left;margin-top:4px}
@@ -425,14 +432,6 @@ label input,label select{margin-top:5px}
           </div>
         </div>
         <div id="catChipsVenta" class="cat-chips"></div>
-        <div class="item-cols-hdr">
-          <span>#</span>
-          <span>Descripción del Artículo</span>
-          <span>Cant.</span>
-          <span>Precio Unit.</span>
-          <span style="text-align:right">Total Renglón</span>
-          <span></span>
-        </div>
         <div id="listaItemsDraft" class="items-list"></div>
       </div>
 
@@ -1174,13 +1173,11 @@ function renderChipsCatalogoVenta(){
     const monedaVenta = $('#fMoneda').value;
     const precioConv = convertirMoneda(it.precio, it.moneda, monedaVenta);
 
-    // Si hay un único renglón vacío, lo rellenamos; si no, agregamos uno nuevo
     if(itemsDraft.length === 1 && !itemsDraft[0].nombre.trim() && itemsDraft[0].precioUnit <= 0){
       itemsDraft[0].nombre = it.nombre;
       itemsDraft[0].cantidad = 1;
       itemsDraft[0].precioUnit = precioConv;
     } else {
-      // Si ya existe ese mismo artículo en la lista, incrementamos su cantidad en 1
       const existente = itemsDraft.find(r => r.nombre.trim().toLowerCase() === it.nombre.trim().toLowerCase() && Math.abs(r.precioUnit - precioConv) < 0.01);
       if(existente){
         existente.cantidad += 1;
@@ -1454,6 +1451,7 @@ function getMontoUSD(selMonto, selMoneda) {
 
 function renderItemsDraft(){
   const moneda = $('#fMoneda').value;
+  const sym = moneda === 'USD' ? '$' : moneda === 'VES' ? 'Bs.' : 'COP';
   $('#lblCountRenglones').textContent = itemsDraft.length;
   const cont = $('#listaItemsDraft');
 
@@ -1462,10 +1460,22 @@ function renderItemsDraft(){
     return `
       <div class="item-row" data-item-idx="${idx}">
         <span class="item-idx">${idx + 1}</span>
-        <input class="item-art inp-item-nombre" placeholder="Ej: Franelas" value="${esc(it.nombre)}">
-        <input class="item-cant inp-item-cant" type="number" step="1" min="1" value="${it.cantidad}" title="Cantidad">
-        <input class="item-unit inp-item-precio" type="number" step="0.01" min="0" placeholder="0.00" value="${it.precioUnit > 0 ? it.precioUnit : ''}" title="Precio unitario (${moneda})">
-        <span class="item-sub" title="Total renglón">${fmtMoney(sub, moneda)}</span>
+        <label class="item-field item-art">
+          <span>Artículo</span>
+          <input class="inp-item-nombre" placeholder="Ej: Franelas" value="${esc(it.nombre)}">
+        </label>
+        <label class="item-field item-cant">
+          <span>Cant.</span>
+          <input class="inp-item-cant" type="number" step="1" min="1" value="${it.cantidad}">
+        </label>
+        <label class="item-field item-unit">
+          <span>Precio Unit. (${sym})</span>
+          <input class="inp-item-precio" type="number" step="0.01" min="0" placeholder="0.00" value="${it.precioUnit > 0 ? it.precioUnit : ''}">
+        </label>
+        <div class="item-sub-box">
+          <small>Total renglón</small>
+          <span class="item-sub">${fmtMoney(sub, moneda)}</span>
+        </div>
         <button type="button" class="danger btn-del-item" data-del-item="${idx}" title="Quitar renglón" ${itemsDraft.length <= 1 ? 'disabled' : ''}>✕</button>
       </div>`;
   }).join('');
@@ -1971,7 +1981,6 @@ function render(){
 }
 
 /* ================= EVENTOS ================= */
-// Selector de moneda principal de visualización
 $('#selMonedaVista').addEventListener('change', e => {
   state.monedaVista = e.target.value;
   save();
@@ -1981,52 +1990,42 @@ $('#selMonedaVista').addEventListener('change', e => {
   toast(`💱 Vista principal cambiada a ${nombres[state.monedaVista]}`, 'ok');
 });
 
-// Catálogo rápido
 $('#btnCatalogo').addEventListener('click', abrirModalCatalogo);
 $('#btnAbrirCatDesdeVenta').addEventListener('click', abrirModalCatalogo);
 $('#btnGuardarCat').addEventListener('click', guardarItemCatalogo);
 
-// Tema
 $('#btnTheme').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   aplicarTema(); save();
 });
 
-// Refrescar estados
 $('#btnRefresh').addEventListener('click', () => {
   render();
   toast('🔄 Estados recalculados con la fecha de hoy', 'ok');
 });
 
-// Exportaciones
 $('#btnCSV').addEventListener('click', exportarCSV);
 $('#btnPDF').addEventListener('click', generarReportePDF);
 $('#btnRespaldo').addEventListener('click', () => abrirModal('modalRespaldo'));
 $('#btnManual').addEventListener('click', () => abrirModal('modalManual'));
 
-// Respaldo
 $('#btnDescargarBackup').addEventListener('click', descargarRespaldo);
 $('#btnRestaurarLabel').addEventListener('click', () => $('#fileRestore').click());
 $('#fileRestore').addEventListener('change', restaurarRespaldo);
 
-// Tasas
 $('#btnTasas').addEventListener('click', abrirModalTasas);
 $('#btnGuardarTasas').addEventListener('click', guardarTasas);
 
-// Nueva venta
 $('#btnNueva').addEventListener('click', () => abrirModalVenta(null));
 
-// Tabs
 $$('.tab').forEach(b => b.addEventListener('click', () => {
   tabActual = b.dataset.tab;
   $$('.tab').forEach(x => x.classList.toggle('active', x === b));
   render();
 }));
 
-// Buscador
 $('#buscar').addEventListener('input', e => { busqueda = e.target.value; renderLista(); });
 
-// Filtros de Cobranza
 $('#cobDesde').addEventListener('change', renderCobranza);
 $('#cobHasta').addEventListener('change', renderCobranza);
 $('#btnLimpiarFiltro').addEventListener('click', () => {
@@ -2035,7 +2034,6 @@ $('#btnLimpiarFiltro').addEventListener('click', () => {
   renderCobranza();
 });
 
-// Cerrar modales
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-close]');
   if(c) cerrarModal(c.dataset.close);
@@ -2045,7 +2043,6 @@ document.addEventListener('keydown', e => {
   if(e.key === 'Escape') $$('.modal.open').forEach(m => m.classList.remove('open'));
 });
 
-// Gestión dinámica de renglones de artículos en venta
 $('#btnAgregarRenglon').addEventListener('click', () => {
   itemsDraft.push({ id: uid(), nombre: '', cantidad: 1, precioUnit: 0 });
   renderItemsDraft();
@@ -2083,14 +2080,12 @@ $('#listaItemsDraft').addEventListener('click', e => {
   recalcularVentaEnVivo();
 });
 
-// Cambio de moneda de la venta
 $('#fMoneda').addEventListener('change', () => {
   $('#fMonedaInicial').value = $('#fMoneda').value;
   renderItemsDraft();
   recalcularVentaEnVivo();
 });
 
-// Otros campos del formulario de venta
 ['#fInicial', '#fMonedaInicial', '#fNCuotas', '#fFecha', '#fPeriodo', '#fPeriodoCustom'].forEach(sel => {
   $(sel).addEventListener('input', () => {
     if($('#fPeriodo').value === 'custom') $('#wrapCustom').hidden = false;
@@ -2104,7 +2099,6 @@ $('#btnGenerar').addEventListener('click', () => {
   toast('⚙️ Cuotas regeneradas');
 });
 
-// Edición manual de cuotas
 $('#listaCuotasDraft').addEventListener('input', e => {
   const row = e.target.closest('.cuota-row');
   if(!row) return;
@@ -2124,7 +2118,6 @@ $('#listaCuotasDraft').addEventListener('input', e => {
 
 $('#btnGuardarVenta').addEventListener('click', guardarVenta);
 
-// Detalle
 $('#btnEditar').addEventListener('click', () => {
   const id = detalleId;
   cerrarModal('modalDetalle');
@@ -2141,12 +2134,10 @@ $('#btnEliminar').addEventListener('click', () => {
 $('#btnImprimir').addEventListener('click', imprimirRecordatorio);
 $('#btnAbonarDesdeDetalle').addEventListener('click', () => abrirAbono(detalleId));
 
-// Abono
 $('#aMonto').addEventListener('input', () => { actualizarHintAbono(); renderPreviewAbono(); });
 $('#aMoneda').addEventListener('change', () => { actualizarHintAbono(); renderPreviewAbono(); });
 $('#btnGuardarAbono').addEventListener('click', guardarAbono);
 
-// Re-calcular al volver a la pestaña
 document.addEventListener('visibilitychange', () => { if(!document.hidden) render(); });
 window.addEventListener('focus', render);
 
