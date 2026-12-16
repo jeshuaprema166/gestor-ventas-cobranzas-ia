@@ -139,6 +139,24 @@ label input,label select{margin-top:5px}
 .filtros-cob{display:flex;gap:10px;align-items:flex-end;margin-bottom:15px;flex-wrap:wrap;background:var(--panel);padding:14px;border-radius:12px;border:1px solid var(--border)}
 .filtros-cob label{flex:1;min-width:140px}
 
+/* ---------- CATÁLOGO RÁPIDO ---------- */
+.cat-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.cat-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--panel2);border:1px solid rgba(34,211,238,.35);
+  color:var(--text);border-radius:999px;padding:4px 11px;font-size:11.5px;
+  cursor:pointer;transition:.15s;
+}
+.cat-chip:hover{background:rgba(34,211,238,.16);border-color:var(--accent);transform:translateY(-1px)}
+.cat-chip b{color:var(--accent)}
+.cat-form{display:grid;grid-template-columns:2fr 1.2fr 1fr auto;gap:9px;align-items:end;background:var(--panel2);padding:13px;border-radius:12px;border:1px solid var(--border);margin-bottom:16px}
+.cat-list{display:flex;flex-direction:column;gap:8px;max-height:310px;overflow:auto}
+.cat-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;background:var(--panel2);border:1px solid var(--border);border-radius:11px}
+.cat-item-info b{font-size:13.5px;display:block}
+.cat-item-info small{font-size:11px;color:var(--muted)}
+.cat-item-actions{display:flex;gap:6px;align-items:center}
+.cat-item-actions button{padding:5px 9px;font-size:12px}
+
 /* ---------- MODALES ---------- */
 .modal{position:fixed;inset:0;background:rgba(3,7,15,.72);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px;z-index:60}
 .modal.open{display:grid}
@@ -191,6 +209,7 @@ label input,label select{margin-top:5px}
 
 @media(max-width:640px){
   .form-grid{grid-template-columns:1fr}
+  .cat-form{grid-template-columns:1fr}
   .cuota-row{grid-template-columns:28px 1fr 1fr;grid-template-areas:"n m d" ". f f"}
   .cuota-nro{grid-area:n}.cuota-row label:nth-of-type(1){grid-area:m}
   .cuota-row label:nth-of-type(2){grid-area:d}.cuota-fecha{grid-area:f;text-align:left;margin-top:4px}
@@ -221,6 +240,7 @@ label input,label select{margin-top:5px}
         </select>
       </div>
 
+      <button id="btnCatalogo" title="Mini-Catálogo de Artículos Frecuentes">📦 Catálogo</button>
       <button id="btnManual" title="Manual de Usuario">📖 Manual</button>
       <button id="btnRespaldo" title="Respaldo en la Nube / Archivo">☁️ Respaldo</button>
       <button id="btnPDF" title="Generar Reporte PDF">📄 PDF</button>
@@ -279,7 +299,14 @@ label input,label select{margin-top:5px}
     <div class="modal-body">
       <div class="form-grid">
         <label>Cliente<input id="fCliente" placeholder="Nombre del cliente"></label>
-        <label>Artículo<input id="fArticulo" placeholder="Artículo comprado"></label>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label for="fArticulo" style="margin:0">Artículo</label>
+            <button type="button" id="btnAbrirCatDesdeVenta" class="ghost" style="padding:2px 8px;font-size:11px;color:var(--accent);border-color:rgba(34,211,238,.35)">📦 Gestionar catálogo</button>
+          </div>
+          <input id="fArticulo" placeholder="Artículo comprado o selecciona abajo…" style="margin-top:5px">
+          <div id="catChipsVenta" class="cat-chips"></div>
+        </div>
       </div>
       
       <div class="form-grid">
@@ -334,6 +361,38 @@ label input,label select{margin-top:5px}
     <div class="modal-foot">
       <button data-close="modalVenta">Cancelar</button>
       <button class="primary" id="btnGuardarVenta">Guardar venta</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: CATÁLOGO RÁPIDO ============ -->
+<div class="modal" id="modalCatalogo">
+  <div class="modal-box wide">
+    <div class="modal-head">
+      <h2>📦 Mini-Catálogo / Inventario Rápido</h2>
+      <button class="x" data-close="modalCatalogo">✕</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:12.5px; color:var(--muted); margin-top:0; margin-bottom:14px;">
+        Guarda tus artículos frecuentes con su precio base en <b>USD, COP o Bs.</b> Al registrar una venta, podrás seleccionarlos con un clic y se cargará automáticamente su nombre, moneda y precio.
+      </p>
+      <div class="cat-form">
+        <label>Nombre del artículo<input id="catNombre" placeholder="Ej: Caucho 185/65 R15"></label>
+        <label>Precio<input id="catPrecio" type="number" step="0.01" min="0" placeholder="0.00"></label>
+        <label>Moneda
+          <select id="catMoneda">
+            <option value="USD">USD $</option>
+            <option value="COP">COP $</option>
+            <option value="VES">VES Bs.</option>
+          </select>
+        </label>
+        <button class="primary" id="btnGuardarCat" style="height:41px">+ Guardar</button>
+      </div>
+      <div class="sec-title">Artículos guardados (<span id="catCount">0</span>)</div>
+      <div id="catLista" class="cat-list"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="primary" data-close="modalCatalogo">Listo</button>
     </div>
   </div>
 </div>
@@ -424,7 +483,7 @@ label input,label select{margin-top:5px}
     </div>
     <div class="modal-body">
       <p style="font-size:12.5px; color:var(--muted); margin-top:0; margin-bottom:15px;">
-        Descarga un archivo seguro con toda tu base de datos (clientes, ventas, tasas y pagos) para guardarlo en Google Drive, OneDrive o WhatsApp. Si cambias de dispositivo o borras el navegador, puedes restaurar toda la información subiendo ese mismo archivo.
+        Descarga un archivo seguro con toda tu base de datos (clientes, ventas, catálogo, tasas y pagos) para guardarlo en Google Drive, OneDrive o WhatsApp. Si cambias de dispositivo o borras el navegador, puedes restaurar toda la información subiendo ese mismo archivo.
       </p>
       <div style="display:flex; flex-direction:column; gap:15px;">
         <button class="primary" id="btnDescargarBackup" style="padding:12px;">⬇️ Descargar Copia de Seguridad (JSON)</button>
@@ -454,22 +513,25 @@ label input,label select{margin-top:5px}
         <li><strong>👁️ Ver en ($ USD / COP / Bs.):</strong> En la barra superior cuentas con el <strong>Selector de Moneda Principal</strong>. Al elegir cualquiera de las tres monedas, todos los indicadores superiores, tarjetas de clientes, saldos, reportes PDF y recibos mostrarán esa moneda como <strong>cifra principal en grande</strong>, acompañada justo a su lado de las <strong>equivalencias en las otras dos monedas</strong> en letra más pequeña según la tasa establecida (mostrando los montos en Bs. y COP en números enteros para una lectura limpia).</li>
       </ul>
       
-      <h3>2. Registrar una Venta (+ Nueva Venta)</h3>
+      <h3>2. Mini-Catálogo / Inventario Rápido (📦 Catálogo)</h3>
+      <p>Desde el botón <strong>📦 Catálogo</strong> puedes registrar tus artículos más vendidos junto con su precio habitual en <strong>USD, COP o Bs.</strong> Cuando pulses <strong>+ Nueva Venta</strong>, aparecerán botones rápidos debajo del campo Artículo: con un solo clic se rellenará el nombre, la moneda y el monto total, evitando escribir lo mismo repetidamente.</p>
+
+      <h3>3. Registrar una Venta (+ Nueva Venta)</h3>
       <ul>
-        <li>Ingresa el nombre del cliente y el artículo.</li>
-        <li>Coloca el <strong>Monto Total</strong> y el <strong>Pago Inicial</strong>. Puedes seleccionar si el cliente pactó o pagó en USD, Bs. o COP; la app mostrará el equivalente debajo.</li>
+        <li>Ingresa el nombre del cliente y el artículo (o selecciónalo del catálogo rápido).</li>
+        <li>Coloca el <strong>Monto Total</strong> y el <strong>Pago Inicial</strong> en USD, Bs. o COP; la app mostrará el equivalente debajo.</li>
         <li>Define el número de cuotas y su periodicidad (semanal, quincenal, mensual o personalizada).</li>
         <li>Verifica que el indicador muestre <strong>✅ montos ajustados</strong> antes de guardar.</li>
       </ul>
 
-      <h3>3. Registrar Abonos (Cobranza)</h3>
+      <h3>4. Registrar Abonos (Cobranza)</h3>
       <p>Haz clic en <strong>+ Abonar</strong> sobre el cliente. Si te paga en Bolívares o Pesos, selecciona esa moneda. La app calculará los USD con la tasa vigente y los aplicará automáticamente a la <strong>cuota más antigua pendiente</strong> (cascada FIFO).</p>
 
-      <h3>4. Panel de Vencidos ⛳</h3>
-      <p>En la pestaña <strong>Vencidos</strong> verás a los clientes morosos, cuánto deben (en tu moneda elegida + equivalencias) y cuántos días de retraso tienen según la fecha actual de tu dispositivo.</p>
-
-      <h3>5. Cobranza Mensual 📅</h3>
-      <p>Revisa cuánto dinero real ha entrado mes a mes (sumando iniciales y cuotas). Puedes filtrar por rango de fechas y ver el acumulado corrido de tu recuperación de capital.</p>
+      <h3>5. Panel de Vencidos ⛳ y Cobranza Mensual 📅</h3>
+      <ul>
+        <li><strong>Vencidos:</strong> Muestra los clientes morosos, su deuda en la moneda elegida + equivalencias y los días de retraso.</li>
+        <li><strong>Cobranza:</strong> Muestra el ingreso real mes a mes (iniciales + cuotas) con filtros por fecha y acumulado corrido.</li>
+      </ul>
 
       <h3>6. Reportes y Respaldo en la Nube (☁️ Archivo JSON)</h3>
       <ul>
@@ -477,7 +539,7 @@ label input,label select{margin-top:5px}
         <li><strong>📥 CSV:</strong> Descarga una hoja de cálculo compatible con Excel con los montos en las tres monedas.</li>
         <li><strong>☁️ Respaldo (¿Qué es el archivo JSON y cómo usarlo?):</strong>
           <div class="manual-box">
-            Como esta aplicación funciona de forma privada y sin internet directamente en la memoria de tu navegador, el botón <strong>⬇️ Descargar Copia de Seguridad (JSON)</strong> genera un archivo ligero que contiene toda tu base de datos intacta (clientes, ventas, abonos y tasas).<br><br>
+            Como esta aplicación funciona de forma privada y sin internet directamente en la memoria de tu navegador, el botón <strong>⬇️ Descargar Copia de Seguridad (JSON)</strong> genera un archivo ligero que contiene toda tu base de datos intacta (clientes, ventas, catálogo, abonos y tasas).<br><br>
             <strong>¿Para qué te sirve?</strong><br>
             1. <strong>Seguridad en la nube:</strong> Súbelo a Google Drive, OneDrive o envíatelo a tu propio WhatsApp para nunca perder tu información si cambias de teléfono/tablet o limpias el navegador.<br>
             2. <strong>Uso en varios equipos:</strong> Puedes descargar el archivo JSON desde tu tablet, abrir la app en tu computadora o celular, pulsar <strong>📂 Seleccionar Archivo JSON</strong> y continuar trabajando exactamente donde quedaste.
@@ -527,6 +589,7 @@ let state = {
   theme: 'dark',
   monedaVista: 'USD',
   tasas: { VES: 40.00, COP: 4000.00 },
+  catalogo: [],
   ventas: [] 
 };
 
@@ -538,9 +601,11 @@ function load(){
       if(p && Array.isArray(p.ventas)) state = p; 
       if(!state.tasas) state.tasas = { VES: 40.00, COP: 4000.00 };
       if(!state.monedaVista) state.monedaVista = 'USD';
+      if(!Array.isArray(state.catalogo)) state.catalogo = [];
     }
   }catch(e){ console.warn('localStorage corrupto, iniciando vacío'); }
   if(!state.ventas) state.ventas = [];
+  if(!state.catalogo) state.catalogo = [];
 }
 function save(){ try{ localStorage.setItem(LS, JSON.stringify(state)); }catch(e){ toast('⚠ No se pudo guardar (almacenamiento lleno)','bad'); } }
 
@@ -847,6 +912,123 @@ function renderCobranza(){
     </div>`;
 }
 
+/* ================= CATÁLOGO RÁPIDO ================= */
+let editandoCatId = null;
+
+function abrirModalCatalogo(){
+  editandoCatId = null;
+  $('#catNombre').value = '';
+  $('#catPrecio').value = '';
+  $('#catMoneda').value = state.monedaVista || 'USD';
+  $('#btnGuardarCat').textContent = '+ Guardar';
+  renderCatalogoModal();
+  abrirModal('modalCatalogo');
+  setTimeout(() => $('#catNombre').focus(), 80);
+}
+
+function renderCatalogoModal(){
+  $('#catCount').textContent = state.catalogo.length;
+  const cont = $('#catLista');
+  if(!state.catalogo.length){
+    cont.innerHTML = `<div class="empty-mini">Aún no has guardado artículos en el catálogo rápido.<br>Agrega tus productos frecuentes arriba para seleccionarlos con 1 clic al crear una venta.</div>`;
+    return;
+  }
+  cont.innerHTML = state.catalogo.map(item => {
+    const montoUSD = round2(item.precio / getTasa(item.moneda));
+    return `
+      <div class="cat-item">
+        <div class="cat-item-info">
+          <b>${esc(item.nombre)}</b>
+          <small>Precio base: <span style="color:var(--accent);font-weight:700">${fmtMoney(item.precio, item.moneda)}</span> · ${textoMultiPlano(montoUSD)}</small>
+        </div>
+        <div class="cat-item-actions">
+          <button type="button" data-cat-edit="${item.id}" title="Editar">✏️</button>
+          <button type="button" class="danger" data-cat-del="${item.id}" title="Eliminar">🗑</button>
+        </div>
+      </div>`;
+  }).join('');
+
+  $$('#catLista [data-cat-edit]').forEach(b => b.addEventListener('click', () => {
+    const it = state.catalogo.find(x => x.id === b.dataset.catEdit);
+    if(!it) return;
+    editandoCatId = it.id;
+    $('#catNombre').value = it.nombre;
+    $('#catPrecio').value = it.precio;
+    $('#catMoneda').value = it.moneda;
+    $('#btnGuardarCat').textContent = '💾 Actualizar';
+    $('#catNombre').focus();
+  }));
+
+  $$('#catLista [data-cat-del]').forEach(b => b.addEventListener('click', () => {
+    const it = state.catalogo.find(x => x.id === b.dataset.catDel);
+    if(!it) return;
+    state.catalogo = state.catalogo.filter(x => x.id !== it.id);
+    save();
+    renderCatalogoModal();
+    renderChipsCatalogoVenta();
+    toast('🗑 Artículo eliminado del catálogo', 'bad');
+  }));
+}
+
+function guardarItemCatalogo(){
+  const nombre = $('#catNombre').value.trim();
+  const moneda = $('#catMoneda').value;
+  const rawPrecio = num($('#catPrecio').value);
+  const precio = (moneda === 'COP' || moneda === 'VES') ? Math.round(rawPrecio) : round2(rawPrecio);
+
+  if(!nombre) return toast('⚠ Escribe el nombre del artículo', 'bad');
+  if(precio <= 0) return toast('⚠ El precio debe ser mayor a 0', 'bad');
+
+  if(editandoCatId){
+    const it = state.catalogo.find(x => x.id === editandoCatId);
+    if(it){
+      it.nombre = nombre;
+      it.precio = precio;
+      it.moneda = moneda;
+    }
+    editandoCatId = null;
+    $('#btnGuardarCat').textContent = '+ Guardar';
+    toast('✅ Artículo actualizado en catálogo', 'ok');
+  } else {
+    state.catalogo.unshift({ id: uid(), nombre, precio, moneda });
+    toast('✅ Artículo añadido al catálogo', 'ok');
+  }
+
+  $('#catNombre').value = '';
+  $('#catPrecio').value = '';
+  save();
+  renderCatalogoModal();
+  renderChipsCatalogoVenta();
+}
+
+function renderChipsCatalogoVenta(){
+  const cont = $('#catChipsVenta');
+  if(!cont) return;
+  if(!state.catalogo.length){
+    cont.innerHTML = '';
+    return;
+  }
+  cont.innerHTML = state.catalogo.map(it => `
+    <span class="cat-chip" data-usar-cat="${it.id}" title="Clic para aplicar artículo y precio">
+      <span>${esc(it.nombre)}</span>
+      <b>${fmtMoney(it.precio, it.moneda)}</b>
+    </span>`).join('');
+
+  $$('#catChipsVenta [data-usar-cat]').forEach(chip => chip.addEventListener('click', () => {
+    const it = state.catalogo.find(x => x.id === chip.dataset.usarCat);
+    if(!it) return;
+    $('#fArticulo').value = it.nombre;
+    $('#fMoneda').value = it.moneda;
+    $('#fMonto').value = it.precio;
+    $('#fMonedaInicial').value = it.moneda;
+
+    actualizarHints();
+    if(cuotasPristine){ generarCuotas(); renderCuotasDraft(); }
+    actualizarIndicador();
+    toast(`📦 Aplicado: ${it.nombre} (${fmtMoney(it.precio, it.moneda)})`, 'ok');
+  }));
+}
+
 /* ================= EXPORTACIONES (CSV, PDF, RESPALDO) ================= */
 function exportarCSV(){
   if(!state.ventas.length) return toast('⚠ No hay ventas para exportar', 'bad');
@@ -974,6 +1156,7 @@ function restaurarRespaldo(e) {
         state = parsed;
         if(!state.monedaVista) state.monedaVista = 'USD';
         if(!state.tasas) state.tasas = { VES: 40.00, COP: 4000.00 };
+        if(!Array.isArray(state.catalogo)) state.catalogo = [];
         save();
         $('#selMonedaVista').value = state.monedaVista;
         aplicarTema();
@@ -1144,9 +1327,9 @@ function abrirModalVenta(ventaId = null){
   $('#fArticulo').value = v ? v.articulo : '';
   
   $('#fMonto').value = v ? v.montoTotalOriginal : '';
-  $('#fMoneda').value = v ? v.monedaOriginal : 'USD';
+  $('#fMoneda').value = v ? v.monedaOriginal : (state.monedaVista || 'USD');
   $('#fInicial').value = v ? v.pagoInicialOriginal : 0;
-  $('#fMonedaInicial').value = v ? v.monedaOriginal : 'USD';
+  $('#fMonedaInicial').value = v ? v.monedaOriginal : (state.monedaVista || 'USD');
   
   $('#fFecha').value = v ? v.fechaVenta : todayISO();
   $('#fNCuotas').value = v ? v.cuotas.length : 3;
@@ -1161,6 +1344,7 @@ function abrirModalVenta(ventaId = null){
     cuotasDraft = [];
     generarCuotas();
   }
+  renderChipsCatalogoVenta();
   renderCuotasDraft();
   actualizarHints();
   actualizarIndicador();
@@ -1502,6 +1686,11 @@ $('#selMonedaVista').addEventListener('change', e => {
   const nombres = { USD: 'Dólares ($ USD)', COP: 'Pesos Colombianos (COP)', VES: 'Bolívares (Bs.)' };
   toast(`💱 Vista principal cambiada a ${nombres[state.monedaVista]}`, 'ok');
 });
+
+// Catálogo rápido
+$('#btnCatalogo').addEventListener('click', abrirModalCatalogo);
+$('#btnAbrirCatDesdeVenta').addEventListener('click', abrirModalCatalogo);
+$('#btnGuardarCat').addEventListener('click', guardarItemCatalogo);
 
 // Tema
 $('#btnTheme').addEventListener('click', () => {
