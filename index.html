@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gestor de Ventas y Cobranzas con IA</title>
+<title>Gestor de Ventas y Cobranzas con IA ✨[JAPG]✨</title>
 <style>
 :root{--r:14px;--ok:#34d399;--danger:#f87171;--accent:#22d3ee;--warn:#fbbf24}
 html[data-theme="dark"]{
@@ -18,6 +18,7 @@ html[data-theme="light"]{
   --ok:#059669;--danger:#dc2626;--accent:#0891b2;--warn:#d97706;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{
   margin:0;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   background:radial-gradient(1100px 560px at 12% -10%,rgba(34,211,238,.10),transparent 60%),radial-gradient(900px 500px at 95% 0%,rgba(52,211,153,.08),transparent 55%),var(--bg);
@@ -261,7 +262,7 @@ label input,label select{margin-top:5px}
 }
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .form-grid-3{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:5px}
-.cuotas-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;margin-top:6px}
+.cuotas-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;margin-top:6px;gap:10px;flex-wrap:wrap}
 .cuotas-head h3{margin:0;font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
 .cuotas-list{display:flex;flex-direction:column;gap:8px;padding-right:2px}
 .cuota-row{display:grid;grid-template-columns:34px 1fr 90px 104px;gap:9px;align-items:end;background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:9px 11px}
@@ -459,20 +460,20 @@ label input,label select{margin-top:5px}
       </div>
 
       <div class="form-grid">
-        <label>N° de cuotas<input id="fNCuotas" type="number" min="1" max="60" value="3"></label>
+        <label>N° de cuotas<input id="fNCuotas" type="number" min="1" max="60" value="1"></label>
         <label>Periodicidad
           <select id="fPeriodo">
-            <option value="7">Semanal (7 días)</option>
+            <option value="7" selected>Semanal (7 días)</option>
             <option value="15">Quincenal (15 días)</option>
-            <option value="30" selected>Mensual (30 días)</option>
+            <option value="30">Mensual (30 días)</option>
             <option value="custom">Personalizada…</option>
           </select>
         </label>
-        <label id="wrapCustom" hidden>Días entre cuotas<input id="fPeriodoCustom" type="number" min="1" value="30"></label>
+        <label id="wrapCustom" hidden>Días entre cuotas<input id="fPeriodoCustom" type="number" min="1" placeholder="Ej: 10" value=""></label>
       </div>
 
       <div class="cuotas-head">
-        <h3>Cuotas (Base contable en USD)</h3>
+        <h3 id="tituloCuotasModal">Cuotas (en USD $)</h3>
         <button type="button" id="btnGenerar" class="ghost">⚙️ Generar / Regenerar</button>
       </div>
       <div id="listaCuotasDraft" class="cuotas-list"></div>
@@ -626,7 +627,7 @@ label input,label select{margin-top:5px}
       <button class="x" data-close="modalManual">✕</button>
     </div>
     <div class="modal-body manual">
-      <p>Bienvenido al <strong>Gestor de Ventas y Cobranzas con IA</strong>. Esta aplicación está diseñada para administrar créditos, cuotas y cobranzas en entornos multimoneda (USD, COP y Bs.).</p>
+      <p>Bienvenido al <strong>Gestor de Ventas y Cobranzas con IA ✨[JAPG]✨</strong>. Esta aplicación está diseñada para administrar créditos, cuotas y cobranzas en entornos multimoneda (USD, COP y Bs.).</p>
       
       <h3>1. Configuración Multimoneda y Selector de Visualización (👁️ Ver en / 💱 Tasas)</h3>
       <ul>
@@ -641,8 +642,8 @@ label input,label select{margin-top:5px}
       <ul>
         <li>Ingresa el nombre del cliente y elige la moneda de la operación.</li>
         <li>Usa <strong>+ Agregar artículo</strong> (o los botones rápidos del catálogo) para incluir todos los renglones que lleve el cliente (ejemplo: <em>2 Franelas, 3 Trajes de baño y 4 Bisutería</em>). Cada renglón calcula su propio subtotal y la suma alimenta el <strong>Total General de la Venta</strong>.</li>
-        <li>Coloca el <strong>Pago Inicial</strong> (si aplica), el número de cuotas y su periodicidad.</li>
-        <li>Verifica que el indicador muestre <strong>✅ montos ajustados</strong> antes de guardar.</li>
+        <li>Coloca el <strong>Pago Inicial</strong> (si aplica), el número de cuotas (por defecto <strong>1 cuota semanal</strong>) y su periodicidad (puedes elegir <em>Personalizada…</em> para indicar cualquier cantidad de días).</li>
+        <li>Las cuotas se generan y editan directamente en la <strong>moneda seleccionada para la venta</strong>, verificando que el indicador muestre <strong>✅ montos ajustados</strong> antes de guardar.</li>
       </ul>
 
       <h3>4. Registrar Abonos (Cobranza)</h3>
@@ -682,6 +683,7 @@ const $  = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const round2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+const roundPorMoneda = (n, cur = 'USD') => (cur === 'COP' || cur === 'VES') ? Math.round(Number(n) || 0) : round2(n);
 const num = v => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isNaN(n) ? 0 : n; };
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -742,7 +744,7 @@ function convertirDesdeUSD(montoUSD, monedaDestino){
 }
 
 function convertirMoneda(monto, origen, destino){
-  if(origen === destino) return (destino === 'COP' || destino === 'VES') ? Math.round(monto) : round2(monto);
+  if(origen === destino) return roundPorMoneda(monto, destino);
   const usd = monto / getTasa(origen);
   return convertirDesdeUSD(usd, destino);
 }
@@ -753,7 +755,7 @@ function getVentaItems(v){
     return v.items.map(it => {
       const cant = Math.max(1, parseInt(it.cantidad) || 1);
       const pUnit = Number(it.precioUnit) || 0;
-      const sub = (v.monedaOriginal === 'COP' || v.monedaOriginal === 'VES') ? Math.round(cant * pUnit) : round2(cant * pUnit);
+      const sub = roundPorMoneda(cant * pUnit, v.monedaOriginal);
       return { nombre: it.nombre || v.articulo || 'Artículo', cantidad: cant, precioUnit: pUnit, subtotal: sub };
     });
   }
@@ -1127,7 +1129,7 @@ function guardarItemCatalogo(){
   const nombre = $('#catNombre').value.trim();
   const moneda = $('#catMoneda').value;
   const rawPrecio = num($('#catPrecio').value);
-  const precio = (moneda === 'COP' || moneda === 'VES') ? Math.round(rawPrecio) : round2(rawPrecio);
+  const precio = roundPorMoneda(rawPrecio, moneda);
 
   if(!nombre) return toast('⚠ Escribe el nombre del artículo', 'bad');
   if(precio <= 0) return toast('⚠ El precio debe ser mayor a 0', 'bad');
@@ -1292,7 +1294,7 @@ function generarReportePDF() {
       </table>
 
       <div class="footer">
-        <p>Reporte generado automáticamente por el Gestor de Ventas con IA.</p>
+        <p>Reporte generado automáticamente por el Gestor de Ventas con IA ✨[JAPG]✨.</p>
         <p>Prof. Jesús Pulido · Tlfs: +58 424 728.3199 / 416 291.6426 · jeshua166@gmail.com</p>
       </div>
     </body></html>
@@ -1427,14 +1429,13 @@ let itemsDraft = [];
 function getSubtotalRenglon(it, moneda){
   const cant = Math.max(0, parseInt(it.cantidad) || 0);
   const pUnit = Math.max(0, Number(it.precioUnit) || 0);
-  const raw = cant * pUnit;
-  return (moneda === 'COP' || moneda === 'VES') ? Math.round(raw) : round2(raw);
+  return roundPorMoneda(cant * pUnit, moneda);
 }
 
 function getTotalVentaOriginal() {
   const moneda = $('#fMoneda').value;
   const suma = itemsDraft.reduce((s, it) => s + getSubtotalRenglon(it, moneda), 0);
-  return (moneda === 'COP' || moneda === 'VES') ? Math.round(suma) : round2(suma);
+  return roundPorMoneda(suma, moneda);
 }
 
 function getVentaTotalUSD() {
@@ -1447,6 +1448,13 @@ function getMontoUSD(selMonto, selMoneda) {
   const monto = num($(selMonto).value);
   const moneda = $(selMoneda).value;
   return round2(monto / getTasa(moneda));
+}
+
+function getInicialEnMonedaVenta() {
+  const monedaVenta = $('#fMoneda').value;
+  const iniRaw = num($('#fInicial').value);
+  const monIni = $('#fMonedaInicial').value;
+  return convertirMoneda(iniRaw, monIni, monedaVenta);
 }
 
 function renderItemsDraft(){
@@ -1483,6 +1491,9 @@ function renderItemsDraft(){
 
 function actualizarHints() {
   const moneda = $('#fMoneda').value;
+  const etiquetaMon = moneda === 'USD' ? 'USD $' : moneda === 'VES' ? 'VES Bs.' : 'COP $';
+  $('#tituloCuotasModal').textContent = `Cuotas (en ${etiquetaMon})`;
+
   const totalOrig = getTotalVentaOriginal();
   const uMonto = getVentaTotalUSD();
   const uInicial = getMontoUSD('#fInicial', '#fMonedaInicial');
@@ -1509,51 +1520,76 @@ function recalcularVentaEnVivo(){
 }
 
 function generarCuotas(){
-  const montoUSD = getVentaTotalUSD();
-  const inicialUSD = getMontoUSD('#fInicial', '#fMonedaInicial');
-  
+  const monedaVenta = $('#fMoneda').value;
+  const totalOrig = getTotalVentaOriginal();
+  const inicialOrig = getInicialEnMonedaVenta();
+  const esEntero = (monedaVenta === 'COP' || monedaVenta === 'VES');
+
   const n = Math.max(1, Math.min(60, parseInt($('#fNCuotas').value) || 1));
   const fecha = $('#fFecha').value || todayISO();
   let periodo = $('#fPeriodo').value;
-  periodo = periodo === 'custom' ? Math.max(1, parseInt($('#fPeriodoCustom').value) || 30) : parseInt(periodo);
+  if(periodo === 'custom'){
+    const customDias = parseInt($('#fPeriodoCustom').value);
+    periodo = (!isNaN(customDias) && customDias >= 1) ? customDias : 7;
+  } else {
+    periodo = parseInt(periodo) || 7;
+  }
 
-  const saldoUSD = round2(Math.max(0, montoUSD - inicialUSD));
-  const base = round2(saldoUSD / n);
+  const saldoOrig = roundPorMoneda(Math.max(0, totalOrig - inicialOrig), monedaVenta);
+  const base = esEntero ? Math.floor(saldoOrig / n) : round2(saldoOrig / n);
 
   cuotasDraft = [];
   let acum = 0;
   for(let i = 0; i < n; i++){
     const esUltima = i === n - 1;
-    const m = esUltima ? round2(saldoUSD - acum) : base;
-    acum = round2(acum + m);
+    const m = esUltima ? roundPorMoneda(saldoOrig - acum, monedaVenta) : base;
+    acum = roundPorMoneda(acum + m, monedaVenta);
     const dias = periodo * (i + 1);
-    cuotasDraft.push({ id: uid(), nro: i + 1, montoUSD: Math.max(0, m), dias, fechaVencimiento: addDays(fecha, dias) });
+    cuotasDraft.push({
+      id: uid(),
+      nro: i + 1,
+      montoOrig: Math.max(0, m),
+      dias,
+      fechaVencimiento: addDays(fecha, dias)
+    });
   }
   cuotasPristine = true;
 }
 
 function renderCuotasDraft(){
+  const monedaVenta = $('#fMoneda').value;
+  const sym = monedaVenta === 'USD' ? 'USD $' : monedaVenta === 'VES' ? 'VES Bs.' : 'COP $';
+  const esEntero = (monedaVenta === 'COP' || monedaVenta === 'VES');
   const cont = $('#listaCuotasDraft');
+
   if(!cuotasDraft.length){
     cont.innerHTML = `<div class="empty-mini">Sin cuotas. Define el n° de cuotas y pulsa «Generar».</div>`;
     return;
   }
-  cont.innerHTML = cuotasDraft.map((c, i) => `
-    <div class="cuota-row" data-i="${i}">
-      <span class="cuota-nro">#${i + 1}</span>
-      <label>Monto USD<input type="number" step="0.01" min="0" class="inp-monto" value="${c.montoUSD.toFixed(2)}"></label>
-      <label>Días<input type="number" step="1" min="1" class="inp-dias" value="${c.dias}"></label>
-      <span class="cuota-fecha">${fmtFecha(c.fechaVencimiento)}</span>
-    </div>`).join('');
+  cont.innerHTML = cuotasDraft.map((c, i) => {
+    const valStr = esEntero ? Math.round(c.montoOrig) : round2(c.montoOrig).toFixed(2);
+    const stepStr = esEntero ? '1' : '0.01';
+    return `
+      <div class="cuota-row" data-i="${i}">
+        <span class="cuota-nro">#${i + 1}</span>
+        <label>Monto (${sym})<input type="number" step="${stepStr}" min="0" class="inp-monto" value="${valStr}"></label>
+        <label>Días<input type="number" step="1" min="1" class="inp-dias" value="${c.dias}"></label>
+        <span class="cuota-fecha">${fmtFecha(c.fechaVencimiento)}</span>
+      </div>`;
+  }).join('');
 }
 
 function actualizarIndicador(){
-  const montoUSD = getVentaTotalUSD();
-  const inicialUSD = getMontoUSD('#fInicial', '#fMonedaInicial');
-  const sumaCuotasUSD = round2(cuotasDraft.reduce((s,c) => s + c.montoUSD, 0));
-  const totalUSD = round2(inicialUSD + sumaCuotasUSD);
-  const diff = round2(montoUSD - totalUSD);
-  const ok = Math.abs(diff) < 0.01 && montoUSD > 0 && cuotasDraft.length > 0;
+  const monedaVenta = $('#fMoneda').value;
+  const esEntero = (monedaVenta === 'COP' || monedaVenta === 'VES');
+  const tol = esEntero ? 0.5 : 0.01;
+
+  const totalOrig = getTotalVentaOriginal();
+  const inicialOrig = getInicialEnMonedaVenta();
+  const sumaCuotasOrig = roundPorMoneda(cuotasDraft.reduce((s,c) => s + c.montoOrig, 0), monedaVenta);
+  const totalCubiertoOrig = roundPorMoneda(inicialOrig + sumaCuotasOrig, monedaVenta);
+  const diff = roundPorMoneda(totalOrig - totalCubiertoOrig, monedaVenta);
+  const ok = Math.abs(diff) <= tol && totalOrig > 0 && cuotasDraft.length > 0;
 
   const el = $('#indicadorMontos');
   el.className = 'indicador ' + (ok ? 'ok' : 'bad');
@@ -1562,14 +1598,19 @@ function actualizarIndicador(){
     el.textContent = '✅ montos ajustados';
   } else {
     let msg = '❌ ajustar montos';
-    if(montoUSD <= 0) msg += ' · agrega artículos con cantidad y precio';
+    if(totalOrig <= 0) msg += ' · agrega artículos con cantidad y precio';
     else if(!cuotasDraft.length) msg += ' · genera las cuotas';
-    else if(diff > 0) msg += ` · faltan $${diff.toFixed(2)}`;
-    else msg += ` · sobran $${Math.abs(diff).toFixed(2)}`;
+    else if(diff > 0) msg += ` · faltan ${fmtMoney(diff, monedaVenta)}`;
+    else msg += ` · sobran ${fmtMoney(Math.abs(diff), monedaVenta)}`;
     el.textContent = msg;
   }
-  $('#detalleMontos').textContent =
-    `Inicial $${inicialUSD.toFixed(2)} + ${cuotasDraft.length} cuota(s) $${sumaCuotasUSD.toFixed(2)} = $${totalUSD.toFixed(2)}  ·  Total Venta: $${montoUSD.toFixed(2)} USD`;
+
+  let detTxt = `Inicial ${fmtMoney(inicialOrig, monedaVenta)} + ${cuotasDraft.length} cuota(s) ${fmtMoney(sumaCuotasOrig, monedaVenta)} = ${fmtMoney(totalCubiertoOrig, monedaVenta)}  ·  Total Venta: ${fmtMoney(totalOrig, monedaVenta)}`;
+  if(monedaVenta !== 'USD' && totalOrig > 0){
+    const totalUSD = round2(totalOrig / getTasa(monedaVenta));
+    detTxt += `  (≈ $${totalUSD.toFixed(2)} USD)`;
+  }
+  $('#detalleMontos').textContent = detTxt;
 }
 
 function abrirModalVenta(ventaId = null){
@@ -1595,13 +1636,16 @@ function abrirModalVenta(ventaId = null){
   }
 
   $('#fFecha').value = v ? v.fechaVenta : todayISO();
-  $('#fNCuotas').value = v ? v.cuotas.length : 3;
-  $('#fPeriodo').value = '30';
-  $('#fPeriodoCustom').value = 30;
+  $('#fNCuotas').value = v ? v.cuotas.length : 1;
+  $('#fPeriodo').value = '7';
+  $('#fPeriodoCustom').value = '';
   $('#wrapCustom').hidden = true;
 
   if(v){
-    cuotasDraft = v.cuotas.map(c => ({ ...c }));
+    cuotasDraft = v.cuotas.map(c => ({
+      ...c,
+      montoOrig: c.montoOriginal !== undefined ? c.montoOriginal : convertirDesdeUSD(c.montoUSD, monDefault)
+    }));
     cuotasPristine = false;
   } else {
     cuotasDraft = [];
@@ -1619,6 +1663,8 @@ function abrirModalVenta(ventaId = null){
 function guardarVenta(){
   const cliente = $('#fCliente').value.trim();
   const monedaOrig = $('#fMoneda').value;
+  const esEntero = (monedaOrig === 'COP' || monedaOrig === 'VES');
+  const tol = esEntero ? 0.5 : 0.01;
 
   if(!cliente) return toast('⚠ El nombre del cliente es obligatorio', 'bad');
   if(!itemsDraft.length) return toast('⚠ Agrega al menos un artículo a la venta', 'bad');
@@ -1628,7 +1674,7 @@ function guardarVenta(){
     const it = itemsDraft[i];
     const nombre = (it.nombre || '').trim();
     const cant = parseInt(it.cantidad);
-    const pUnit = (monedaOrig === 'COP' || monedaOrig === 'VES') ? Math.round(Number(it.precioUnit) || 0) : round2(Number(it.precioUnit) || 0);
+    const pUnit = roundPorMoneda(Number(it.precioUnit) || 0, monedaOrig);
     if(!nombre) return toast(`⚠ Falta el nombre en el renglón #${i + 1}`, 'bad');
     if(isNaN(cant) || cant < 1) return toast(`⚠ Cantidad inválida en "${nombre}"`, 'bad');
     if(pUnit <= 0) return toast(`⚠ Precio unitario inválido en "${nombre}"`, 'bad');
@@ -1640,31 +1686,42 @@ function guardarVenta(){
   const tasaVenta = getTasa(monedaOrig);
   const montoUSD = round2(montoOrig / tasaVenta);
 
-  const inicialOrig = round2(num($('#fInicial').value));
+  const inicialRaw = round2(num($('#fInicial').value));
   const monedaIni = $('#fMonedaInicial').value;
   const tasaIni = getTasa(monedaIni);
-  const inicialUSD = round2(inicialOrig / tasaIni);
+  const inicialUSD = round2(inicialRaw / tasaIni);
+  const inicialEnMonedaVenta = getInicialEnMonedaVenta();
 
   const fechaVenta = $('#fFecha').value || todayISO();
 
-  if(montoUSD <= 0) return toast('⚠ El total de la venta debe ser mayor a 0', 'bad');
-  if(inicialUSD < 0) return toast('⚠ El pago inicial no puede ser negativo', 'bad');
-  if(inicialUSD > montoUSD) return toast('⚠ El pago inicial no puede superar el total de la venta', 'bad');
+  if(montoOrig <= 0 || montoUSD <= 0) return toast('⚠ El total de la venta debe ser mayor a 0', 'bad');
+  if(inicialRaw < 0) return toast('⚠ El pago inicial no puede ser negativo', 'bad');
+  if(inicialEnMonedaVenta > montoOrig + tol) return toast('⚠ El pago inicial no puede superar el total de la venta', 'bad');
   if(!cuotasDraft.length) return toast('⚠ Genera al menos una cuota', 'bad');
-  if(cuotasDraft.some(c => c.montoUSD <= 0)) return toast('⚠ Todas las cuotas deben tener monto mayor a 0', 'bad');
+  if(cuotasDraft.some(c => c.montoOrig <= 0)) return toast('⚠ Todas las cuotas deben tener monto mayor a 0', 'bad');
 
-  const sumaCuotasUSD = round2(cuotasDraft.reduce((s,c) => s + c.montoUSD, 0));
-  if(Math.abs(round2(inicialUSD + sumaCuotasUSD) - montoUSD) > 0.01){
+  const sumaCuotasOrig = roundPorMoneda(cuotasDraft.reduce((s,c) => s + c.montoOrig, 0), monedaOrig);
+  if(Math.abs(roundPorMoneda(inicialEnMonedaVenta + sumaCuotasOrig, monedaOrig) - montoOrig) > tol){
     return toast('❌ Inicial + cuotas no coincide con el total de la venta. Ajusta los montos.', 'bad');
   }
 
-  const cuotasFinales = cuotasDraft.map((c, i) => ({
-    id: c.id || uid(),
-    nro: i + 1,
-    montoUSD: round2(c.montoUSD),
-    dias: c.dias,
-    fechaVencimiento: addDays(fechaVenta, c.dias)
-  }));
+  const saldoUSD = round2(Math.max(0, montoUSD - inicialUSD));
+  let acumUSD = 0;
+  const cuotasFinales = cuotasDraft.map((c, i) => {
+    const esUltima = i === cuotasDraft.length - 1;
+    const mOrig = roundPorMoneda(c.montoOrig, monedaOrig);
+    const mUSD = esUltima ? round2(Math.max(0, saldoUSD - acumUSD)) : round2(mOrig / tasaVenta);
+    acumUSD = round2(acumUSD + mUSD);
+    return {
+      id: c.id || uid(),
+      nro: i + 1,
+      montoUSD: mUSD,
+      montoOriginal: mOrig,
+      monedaOriginal: monedaOrig,
+      dias: c.dias,
+      fechaVencimiento: addDays(fechaVenta, c.dias)
+    };
+  });
 
   const articuloResumen = itemsLimpiados.map(it => `${it.cantidad > 1 ? it.cantidad + '× ' : ''}${it.nombre}`).join(', ');
   const totalUnds = itemsLimpiados.reduce((s, it) => s + it.cantidad, 0);
@@ -1684,20 +1741,20 @@ function guardarVenta(){
     v.montoTotalOriginal = montoOrig;
     v.monedaOriginal = monedaOrig;
     v.pagoInicialUSD = inicialUSD;
-    v.pagoInicialOriginal = inicialOrig;
+    v.pagoInicialOriginal = inicialRaw;
     v.fechaVenta = fechaVenta;
     v.cuotas = cuotasFinales;
 
     const movIni = v.movimientos.find(m => m.tipo === 'INICIAL');
     if(movIni){ 
       movIni.montoUSD = inicialUSD; 
-      movIni.montoOriginal = inicialOrig;
+      movIni.montoOriginal = inicialRaw;
       movIni.monedaOriginal = monedaIni;
       movIni.tasaAplicada = tasaIni;
       movIni.fecha = fechaVenta; 
     }
     else if(inicialUSD > 0) {
-      v.movimientos.unshift({ id: uid(), tipo: 'INICIAL', montoUSD: inicialUSD, montoOriginal: inicialOrig, monedaOriginal: monedaIni, tasaAplicada: tasaIni, fecha: fechaVenta });
+      v.movimientos.unshift({ id: uid(), tipo: 'INICIAL', montoUSD: inicialUSD, montoOriginal: inicialRaw, monedaOriginal: monedaIni, tasaAplicada: tasaIni, fecha: fechaVenta });
     }
     if(inicialUSD <= 0) v.movimientos = v.movimientos.filter(m => m.tipo !== 'INICIAL');
 
@@ -1712,10 +1769,10 @@ function guardarVenta(){
       montoTotalOriginal: montoOrig,
       monedaOriginal: monedaOrig,
       pagoInicialUSD: inicialUSD,
-      pagoInicialOriginal: inicialOrig,
+      pagoInicialOriginal: inicialRaw,
       fechaVenta,
       cuotas: cuotasFinales,
-      movimientos: inicialUSD > 0 ? [{ id: uid(), tipo: 'INICIAL', montoUSD: inicialUSD, montoOriginal: inicialOrig, monedaOriginal: monedaIni, tasaAplicada: tasaIni, fecha: fechaVenta }] : []
+      movimientos: inicialUSD > 0 ? [{ id: uid(), tipo: 'INICIAL', montoUSD: inicialUSD, montoOriginal: inicialRaw, monedaOriginal: monedaIni, tasaAplicada: tasaIni, fecha: fechaVenta }] : []
     });
     toast('✅ Venta registrada', 'ok');
   }
@@ -2081,15 +2138,27 @@ $('#listaItemsDraft').addEventListener('click', e => {
 });
 
 $('#fMoneda').addEventListener('change', () => {
-  $('#fMonedaInicial').value = $('#fMoneda').value;
+  const nuevaMon = $('#fMoneda').value;
+  $('#fMonedaInicial').value = nuevaMon;
   renderItemsDraft();
+  cuotasPristine = true;
   recalcularVentaEnVivo();
 });
 
-['#fInicial', '#fMonedaInicial', '#fNCuotas', '#fFecha', '#fPeriodo', '#fPeriodoCustom'].forEach(sel => {
+$('#fPeriodo').addEventListener('change', () => {
+  if($('#fPeriodo').value === 'custom'){
+    $('#wrapCustom').hidden = false;
+    $('#fPeriodoCustom').value = '';
+    setTimeout(() => $('#fPeriodoCustom').focus(), 40);
+  } else {
+    $('#wrapCustom').hidden = true;
+    $('#fPeriodoCustom').value = '';
+  }
+  recalcularVentaEnVivo();
+});
+
+['#fInicial', '#fMonedaInicial', '#fNCuotas', '#fFecha', '#fPeriodoCustom'].forEach(sel => {
   $(sel).addEventListener('input', () => {
-    if($('#fPeriodo').value === 'custom') $('#wrapCustom').hidden = false;
-    else $('#wrapCustom').hidden = true;
     recalcularVentaEnVivo();
   });
 });
@@ -2103,8 +2172,9 @@ $('#listaCuotasDraft').addEventListener('input', e => {
   const row = e.target.closest('.cuota-row');
   if(!row) return;
   const i = +row.dataset.i;
+  const monedaVenta = $('#fMoneda').value;
   if(e.target.classList.contains('inp-monto')){
-    cuotasDraft[i].montoUSD = round2(num(e.target.value));
+    cuotasDraft[i].montoOrig = roundPorMoneda(num(e.target.value), monedaVenta);
     cuotasPristine = false;
     actualizarIndicador();
   } else if(e.target.classList.contains('inp-dias')){
