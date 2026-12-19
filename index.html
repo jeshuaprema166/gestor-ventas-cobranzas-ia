@@ -1567,9 +1567,13 @@ function renderCatalogoModal(){
   cont.innerHTML = state.catalogo.map(item => {
     const stk = Number(item.stock) || 0;
     const stkCls = stk <= 0 ? 'stk-bad' : stk <= 5 ? 'stk-warn' : 'stk-ok';
-    const costoUSD = round6((Number(item.costo) || 0) / getTasa(item.moneda));
-    const precioUSD = round6((Number(item.precio) || 0) / getTasa(item.moneda));
-    const utilUnit = precioUSD - costoUSD;
+    const costo = Number(item.costo) || 0;
+    const precio = Number(item.precio) || 0;
+    const utilUnit = precio - costo;
+    const pctCompra = costo > 0 ? (utilUnit / costo) * 100 : null;
+    const pctVenta = precio > 0 ? (utilUnit / precio) * 100 : null;
+    const txtPctCompra = pctCompra !== null ? `${pctCompra.toFixed(1).replace(/\.0$/, '')}% Utilidad s/Compra` : '— Utilidad s/Compra';
+    const txtPctVenta = pctVenta !== null ? `${pctVenta.toFixed(1).replace(/\.0$/, '')}% Utilidad s/Venta` : '— Utilidad s/Venta';
     return `
       <div class="cat-item">
         <div class="cat-item-info">
@@ -1579,9 +1583,10 @@ function renderCatalogoModal(){
             ${item.categoria ? `<span class="cat-tag" style="margin-top:0">🏷️ ${esc(item.categoria)}</span>` : ''}
           </b>
           <small>
-            Costo: <b style="color:var(--warn)">${fmtMoney(item.costo || 0, item.moneda)}</b> ·
-            Venta: <b style="color:var(--accent)">${fmtMoney(item.precio || 0, item.moneda)}</b> ·
-            Utilidad/und: <b style="color:${utilUnit >= 0 ? 'var(--ok)' : 'var(--danger)'}">$${utilUnit.toFixed(2)}</b>
+            Costo: <b style="color:var(--warn)">${fmtMoney(costo, item.moneda)}</b> ·
+            Venta: <b style="color:var(--accent)">${fmtMoney(precio, item.moneda)}</b> ·
+            Utilidad/und: <b style="color:${utilUnit >= 0 ? 'var(--ok)' : 'var(--danger)'}">${fmtMoney(utilUnit, item.moneda)} (${txtPctCompra})</b>
+            <br><span style="font-size:10px;color:var(--muted)">${txtPctVenta}</span>
           </small>
         </div>
         <div class="cat-item-actions">
